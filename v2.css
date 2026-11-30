@@ -298,8 +298,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .business-related .section-label{margin-bottom:8px}
 .business-related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .business-related li{border-bottom:1px solid var(--line)}
-.business-related button{display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:16px;align-items:center;width:100%;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);font-size:16px;line-height:24px;letter-spacing:var(--tracking-body)}
-#site-app .business-related .photo{width:56px;height:56px;min-height:0;background:var(--surface)}
+.business-related button{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:16px;align-items:center;width:100%;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);font-size:16px;line-height:24px;letter-spacing:var(--tracking-body)}
+#site-app .business-related .photo{width:64px;height:64px;min-height:0;background:var(--surface)}
 .business-related b{font-weight:300;color:var(--muted)}
 .business-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-7);align-items:center}
 .business-detail.reverse{grid-template-columns:1.1fr .9fr}
@@ -702,7 +702,7 @@ html.site-only #site-app{width:100%;min-height:100vh}
 .spec-copy{grid-column:3}
 .spec-copy .body-md{margin:24px 0 0;color:var(--muted)}
 .spec-list{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--line)}
-.spec-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.spec-list li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
 .spec-list .photo{aspect-ratio:1}
 .spec-list h3{font-size:var(--fs-card-title);line-height:var(--lh-card-title);margin:0 0 8px}
 .spec-list p{margin:0;color:var(--muted)}
@@ -719,7 +719,7 @@ html.site-only #site-app{width:100%;min-height:100vh}
  .spec-layout>.photo,.spec-copy{grid-column:1}
 }
 @media(max-width:600px){
- .spec-list li{grid-template-columns:72px minmax(0,1fr);gap:16px}
+ .spec-list li{grid-template-columns:80px minmax(0,1fr);gap:16px}
 }
 /* Narrow screens: the business sector index becomes a single list. */
 @media(max-width:880px){
@@ -1307,17 +1307,23 @@ html.site-only #site-app{width:100%;min-height:100vh}
 @media(max-width:552px){
  .product-collections,.feature-trio{gap:40px}
 }
-/* WHY AUX band on tablets and phones: the four photos sit above and below the copy instead of disappearing. */
+/* WHY AUX band on tablets and phones: the four photos sit above and below the copy, large enough to
+   carry the band (2026-11-30, after Material Kitchen's "Reading Material." block): a third to almost half
+   the screen wide, the outer ones running off the screen edge. The copy keeps clear of them. */
 @media(max-width:880px){
  .why-float{display:block}
- .why-float.f1{top:24px;left:24px;width:30%;max-width:176px}
- .why-float.f2{top:56px;right:24px;width:24%;max-width:128px}
- .why-float.f3{bottom:24px;left:16%;width:24%;max-width:136px}
- .why-float.f4{bottom:48px;right:24px;width:20%;max-width:112px}
- .why-band-copy{padding:224px var(--space-4) 208px}
+ .why-float.f1{top:32px;left:-16px;width:36%;max-width:none}
+ .why-float.f2{top:80px;right:-16px;width:26%;max-width:none}
+ .why-float.f3{bottom:40px;left:10%;width:26%;max-width:none}
+ .why-float.f4{bottom:88px;right:-16px;width:22%;max-width:none}
+ .why-band-copy{padding:352px var(--space-4) 336px}
 }
 @media(max-width:552px){
- .why-band-copy{padding:184px var(--space-3) 176px}
+ .why-float.f1{top:24px;width:48%}
+ .why-float.f2{top:72px;width:36%}
+ .why-float.f3{bottom:32px;left:8%;width:36%}
+ .why-float.f4{bottom:80px;width:32%}
+ .why-band-copy{padding:272px var(--space-3) 272px}
 }
 
 /* Phone / tablet menu (≤880px): a drawer from the left under the 72px header. A 64px strip on the right shows
