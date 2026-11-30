@@ -815,8 +815,7 @@ html.site-only #site-app{width:100%;min-height:100vh}
  #site-app .scatter-copy .display-medium{line-height:var(--lh-h2)}
 }
 
-/* Paragraph wrapping: avoid single-word last lines everywhere. */
-#site-app p{text-wrap:pretty}
+/* Paragraph wrapping: body text runs to the end of each line (no text-wrap: pretty / balance — it wrapped Japanese early and left blank space on the right). */
 #site-app .category-card h3{font-family:var(--font-editorial);font-weight:400;font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--tracking-heading)}
 
 /* HOME / FOR BUSINESS band: the tonal panel is taller than the photo, so it breathes. */
@@ -1407,7 +1406,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 /* Quantity: a shorter box (40px). */
 .qty-row .qty-control button{width:40px;height:40px}
 /* SHIPPING / RETURNS / DUTIES AND TAXES: more room between the links. */
-@media(max-width:1168px){.purchase-assurance{gap:var(--space-3) var(--space-5)}}
+@media(max-width:1168px){.purchase-assurance{gap:var(--space-2) var(--space-3)}}
 /* Photo + heading + text groups (PDP "how to use" and details, COOK / SERVE / TABLE trio, WHY AUX forms)
    on tablets and phones: 64px between groups so each text reads with its own photo, and the heading
    one step above the text (20px). */
@@ -1435,3 +1434,12 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
  #site-app .pdp-primary-copy .body-md{margin-top:var(--space-1)}
 }
 .nb{white-space:nowrap}
+/* Stacked heroes and the PDP buy box (≤880px): text runs the full column (the 592px measure left 112px blank at 768px). */
+@media(max-width:880px){
+ #site-app .detail-hero .body-lg,#site-app .detail-hero .body-md,#site-app .collection-banner .body-lg,#site-app .collection-banner .body-md,#site-app .pdp-buy .body-md{max-width:none}
+}
+/* Product cards in a row line up: the card stretches to the row, the name takes the room it needs and
+   the price row sits at the bottom, so one-line and two-line names share the price line. */
+.product-card{display:flex;flex-direction:column}
+.product-card .product-meta{flex:1 0 auto;display:flex;flex-direction:column}
+#site-app .product-card .product-price-row{margin-top:auto;padding-top:var(--space-1)}
