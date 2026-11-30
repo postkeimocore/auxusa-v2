@@ -381,7 +381,7 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 - **PDP on tablets and phones (≤880px):** the gallery stacks above the buy box. The main photo runs the full page width at 3:2 (KINTO's phone layout); the bar row (48px) and the thumbnail row follow directly, so the space photo → bar equals bar → thumbnails. 32px to the label, 8px label → product name (photos one group, label + name + lead the next). The bar's 32px dashes may shrink so a seven-photo gallery never widens the page (it pushed the page 34px wider at 390px).
 - **Gallery gestures:** a sideways swipe on the photo (touch, pen or mouse) changes it, on the PDP and FOR BUSINESS galleries; a tap or click on the PDP photo opens it full screen (white, photo contained, arrows, count, swipe, Esc / arrow keys, ✕).
 - **PDP buy box:** quantity buttons 40px (box 42px with its border); SHIPPING / RETURNS / DUTIES AND TAXES 40px apart, 24px between rows (≤1168px). Specifications and Use & Care stay open.
-- **Photo + heading + text groups** (PDP use trio and details, COOK / SERVE / TABLE trio, WHY AUX forms) on tablets and phones: 64px between groups, heading 20px / 32px (body 16px).
+- **Photo + heading + text groups** (PDP use trio and details, COOK / SERVE / TABLE trio, WHY AUX forms — `.form-collage`) on tablets and phones: 64px between groups, heading 20px / 32px (body 16px).
 - **WHY AUX band** on tablets and phones: no side gutter — the photo background runs the full page width.
 - **Footer** on tablets and phones: logo and line centred on the page, the line at full width (no 232px measure); the link columns are unchanged.
 

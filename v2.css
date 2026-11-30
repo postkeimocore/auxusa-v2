@@ -1406,8 +1406,9 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
    on tablets and phones: 64px between groups so each text reads with its own photo, and the heading
    one step above the text (20px). */
 @media(max-width:880px){
- .collection-value-grid,.pdp-use-trio,.aux-form-gallery,.feature-trio{row-gap:var(--space-8)}
- #site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3{font-size:20px;line-height:32px;margin:16px 0 8px}
+ .collection-value-grid,.pdp-use-trio,.aux-form-gallery,.feature-trio,.form-collage{row-gap:var(--space-8)}
+ #site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3,#site-app .form-collage h3{font-size:20px;line-height:32px;margin:16px 0 8px}
+ .form-collage figcaption{margin-top:0}
 }
 /* WHY AUX band on tablets and phones: the photo background runs the full page width. */
 @media(max-width:880px){.site-section.why-band-section{padding-inline:0}}
