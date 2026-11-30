@@ -877,9 +877,52 @@ function setMenu(on){var a=document.getElementById("site-app");if(!a)return;
  else{a.classList.remove("menu-shown");if(still)a.classList.remove("mobile-open");else menuTimer=setTimeout(function(){if(!a.classList.contains("menu-shown"))a.classList.remove("mobile-open");},MENU_MS);}
  var b=document.querySelector(".site-menu-mobile");if(b){b.setAttribute("aria-expanded",String(on));b.setAttribute("aria-label",on?L("Close menu","メニューを閉じる"):L("Menu","メニュー"));}}
 window.addEventListener("resize",function(){if(window.innerWidth>880&&menuOpen())setMenu(false);});
+/* Accordions (PDP specs / use & care, FAQ, the phone-menu groups) open and close with the menu's motion:
+   0.48s, the same ease-out curve; the height slides and the contents fade. Nothing moves with reduced motion. */
+var SLIDE_MS=480,SLIDE_EASE="cubic-bezier(.22,.61,.36,1)";
+function stillMotion(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||!Element.prototype.animate;}
+function slideBox(el,from,to,done,collapse){
+ if(el._slide){var old=el._slide;el._slide=null;old.cancel();}
+ if(stillMotion()||Math.abs(from-to)<1){el.style.overflow="";if(done)done();return;}
+ el.style.overflow="hidden";
+ var k0={height:from+"px"},k1={height:to+"px"};
+ if(collapse){  /* the end that is fully shut also loses its padding and rule, so it closes to nothing */
+  var cs=getComputedStyle(el),full={paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,borderBottomWidth:cs.borderBottomWidth},shut={paddingTop:"0px",paddingBottom:"0px",borderBottomWidth:"0px"};
+  Object.assign(k0,collapse==="from"?shut:full);Object.assign(k1,collapse==="to"?shut:full);
+ }
+ var a=el.animate([k0,k1],{duration:SLIDE_MS,easing:SLIDE_EASE});
+ el._slide=a;
+ a.onfinish=function(){if(el._slide!==a)return;el._slide=null;el.style.overflow="";if(done)done();};
+}
+function fadeIn(nodes){if(stillMotion())return;[].forEach.call(nodes,function(n){n.animate([{opacity:0},{opacity:1}],{duration:SLIDE_MS,easing:SLIDE_EASE});});}
+function toggleDetails(d){
+ var h0=d.getBoundingClientRect().height,body=[].filter.call(d.children,function(c){return c.tagName!=="SUMMARY";});
+ if(!d.open||d.classList.contains("is-closing")){
+  d.classList.remove("is-closing");d.open=true;
+  var h1=d.scrollHeight+parseFloat(getComputedStyle(d).borderBottomWidth||0);
+  slideBox(d,h0,h1);fadeIn(body);
+ }else{
+  d.open=false;var hc=d.getBoundingClientRect().height;d.open=true;d.classList.add("is-closing");
+  slideBox(d,h0,hc,function(){d.open=false;d.classList.remove("is-closing");});
+ }
+}
+function toggleNavGroup(it,parent){
+ var sub=it.querySelector(".nav-sub");if(!sub)return;
+ var h0=it.classList.contains("is-open")?sub.getBoundingClientRect().height:0;
+ if(!it.classList.contains("is-open")||it.classList.contains("is-closing")){
+  it.classList.remove("is-closing");it.classList.add("is-open");parent.setAttribute("aria-expanded","true");
+  sub.style.height="";var h1=sub.getBoundingClientRect().height;
+  slideBox(sub,h0,h1,null,h0?null:"from");fadeIn(sub.children);
+ }else{
+  it.classList.add("is-closing");parent.setAttribute("aria-expanded","false");
+  slideBox(sub,h0,0,function(){it.classList.remove("is-open","is-closing");},"to");
+ }
+}
 /* Back / forward restores a page from the browser cache: show it with the menu closed. */
 window.addEventListener("pageshow",function(e){if(e.persisted&&menuOpen())setMenu(false);});
 document.addEventListener("click",function(ev){
+ var sum=ev.target.closest("#site-app details>summary");
+ if(sum){ev.preventDefault();toggleDetails(sum.parentElement);return;}
  if(ev.target.closest(".lightbox")){
   if(ev.target.closest(".lightbox-close")||ev.target.classList.contains("lightbox-frame"))closeLightbox();
   var ls=ev.target.closest("[data-lightbox-step]");if(ls)lightboxShow(lightboxIndex+Number(ls.dataset.lightboxStep));
@@ -890,7 +933,7 @@ document.addEventListener("click",function(ev){
  if(menuOpen()){
   if(ev.target===document.getElementById("site-app")){setMenu(false);return;}  /* the dimmed strip (#site-app::before) */
   var parent=ev.target.closest(".site-menu .nav-parent");
-  if(parent&&window.innerWidth<=880){var it=parent.closest(".nav-item"),open=it.classList.toggle("is-open");parent.setAttribute("aria-expanded",String(open));return;}
+  if(parent&&window.innerWidth<=880){toggleNavGroup(parent.closest(".nav-item"),parent);return;}
   if(ev.target.closest(".site-menu [data-go],.site-menu [data-anchor],.site-menu [data-product]"))setMenu(false);
   /* logo, cart and the other header buttons also leave the menu (it stayed open over the new page) */
   if(ev.target.closest(".site-header [data-go],.site-header [data-demo]")&&!ev.target.closest(".site-menu-mobile"))setMenu(false);
