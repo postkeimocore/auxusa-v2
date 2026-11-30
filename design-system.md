@@ -391,6 +391,6 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 - **Body text wrapping:** no `text-wrap: pretty` on paragraphs (it wrapped Japanese early and left blank space on the right). Stacked heroes and the PDP buy box (≤880px) drop the 592px measure so the text runs the full column.
 - **Phone menu:** any page change closes it — the logo, cart and other header buttons too, and a page restored with back / forward.
 - **Product cards in a row:** the card stretches to the row and the price row sits at the bottom, so one-line and two-line names share one price line.
-- **WHY AUX band, tablets and phones:** the four photos are a third to almost half the screen wide (phones 32–48%, tablets 22–36%), the outer ones running 16px off the screen edge, after Material Kitchen's "Reading Material." block; the copy is padded clear of them (phones 272px above and below, tablets 352 / 336px). Desktop unchanged.
+- **WHY AUX band, tablets and phones:** the four photos are a third to almost half the screen wide (phones 32–48%, tablets 20–32%), the outer ones running 16px off the screen edge, after Material Kitchen's "Reading Material." block. They sit close to the copy — a little overlap is fine — so the band stays compact (phones 208 / 200px copy padding, band ≈ 688px; tablets 232 / 224px, ≈ 768px). Desktop unchanged.
 - **WHY AUX DESIGN & ENGINEERING** square photos 112px (was 96px; phones 80px, was 72px). **FOR BUSINESS suggested tools** thumbnails 64px (was 56px).
 
