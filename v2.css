@@ -1469,3 +1469,8 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 @media(max-width:880px) and (prefers-reduced-motion:reduce){
  #site-app.mobile-open .site-menu,#site-app.mobile-open:before{transition:none}
 }
+/* Comparison scale numbers stay at the left edge while the cards scroll (2026-11-30): one layer over the
+   track, on the stage area (296px, 1px below the track's top rule); the dashed lines still run through every card. */
+.compare-frame{position:relative}
+.compare-scale{position:absolute;left:0;top:0;width:0;height:296px;box-sizing:content-box;border-top:1px solid transparent;pointer-events:none;z-index:1}
+.compare-scale em{position:absolute;left:16px;font-style:normal;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-index);color:var(--muted);white-space:nowrap;padding:0 4px;margin-left:-4px;background:color-mix(in srgb,var(--white) 72%,transparent)}

@@ -479,6 +479,12 @@ function pdpLen(cm){return cm+"\u00a0cm"+(state.lang==="ja"?"":" ("+(cm/2.54).to
 /* Size check: every tool stands on one baseline at 10px per cm (the cutouts are 20px per cm for 2x screens),
    so heights compare across the whole carousel. Guide lines every 2 in (EN) / 5 cm (JA); the first card labels them. */
 var SIZE_PX=10,SIZE_BASE=16;
+/* Comparison scale numbers: one fixed layer over the left edge of the track, so they stay in view while the cards scroll. */
+function compareScale(){
+ var ja=state.lang==="ja",step=ja?5:5.08,out="";
+ for(var i=1;i*step<=26;i++)out+='<em style="bottom:'+(SIZE_BASE+i*step*SIZE_PX+4).toFixed(1)+'px">'+(ja?(i*5)+"\u00a0cm":(i*2)+"\u00a0in")+'</em>';
+ return '<div class="compare-scale" aria-hidden="true">'+out+'</div>';
+}
 function sizeStage(p,labels){
  var ja=state.lang==="ja",step=ja?5:5.08,lines="";
  for(var i=1;i*step<=26;i++){lines+='<span class="size-line" style="bottom:'+(SIZE_BASE+i*step*SIZE_PX).toFixed(1)+'px">'+(labels?'<em>'+(ja?(i*5)+"\u00a0cm":(i*2)+"\u00a0in")+'</em>':"")+'</span>';}
@@ -531,17 +537,17 @@ function pdp(){
  '<div class="compare-controls"><span class="compare-count" id="compare-count" aria-live="polite"></span>'+
  '<button type="button" class="compare-step prev" data-compare-step="-1" aria-label="'+L("Previous tools","前の道具")+'">'+arw()+'</button>'+
  '<button type="button" class="compare-step" data-compare-step="1" aria-label="'+L("Next tools","次の道具")+'">'+arw()+'</button></div></div>'+
- '<div class="pdp-comparison compare-track" id="compare-track" tabindex="0" aria-label="'+L("Compare all AUX tools","すべての道具を比較")+'">'+[p].concat(D.products.filter(function(x){return x.id!==p.id;})).map(function(x){
+ '<div class="compare-frame">'+compareScale()+'<div class="pdp-comparison compare-track" id="compare-track" tabindex="0" aria-label="'+L("Compare all AUX tools","すべての道具を比較")+'">'+[p].concat(D.products.filter(function(x){return x.id!==p.id;})).map(function(x){
  var m=D.compare[x.id]||D.compare.fingertip;
  var here=x.id===p.id;
  return '<article class="'+(here?'current':'')+'" data-product="'+x.id+'" role="link" tabindex="0"'+(here?' aria-current="page"':'')+'>'+
- sizeStage(x,here)+
+ sizeStage(x,false)+
  '<div class="compare-copy"><div class="compare-name"><h3>'+pname(x)+'</h3>'+(here?'':arw())+'</div>'+
  '<dl class="compare-facts"><dt>'+L("Best for","適した用途")+'</dt><dd>'+L(m.best,m.jpBest)+'</dd>'+
  '<dt>'+L("Length","全長")+'</dt><dd>'+pdpLen(D.pdp[x.id].specs.length)+'</dd>'+
  '<dt>'+L("Moment","食事のシーン")+'</dt><dd>'+L(m.moment,m.jpMoment)+'</dd></dl>'+
  '</div></article>';
- }).join("")+'</div></section>'+
+ }).join("")+'</div></div></section>'+
  /* Customer reviews — V1 composition (rating overview left, review list right). */
  '<section class="site-section" id="anchor-reviews">'+sectionHead("",L("Customer reviews","お客様のレビュー"))+
  '<div class="review-shell"><div class="review-overview"><div class="review-score">'+REVIEWS.score+' <span>/ 5</span></div>'+
