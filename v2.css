@@ -1332,8 +1332,8 @@ html.site-only #site-app{width:100%;min-height:100vh}
 .site-menu-mobile .icon-close{display:none}
 @media(max-width:880px){
  html.menu-lock{overflow:hidden}
- #site-app.mobile-open .site-menu-mobile .icon-open{display:none}
- #site-app.mobile-open .site-menu-mobile .icon-close{display:block}
+ #site-app.menu-shown .site-menu-mobile .icon-open{display:none}
+ #site-app.menu-shown .site-menu-mobile .icon-close{display:block}
  #site-app.mobile-open:before{content:"";position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:39;background:color-mix(in srgb,var(--ink) 32%,transparent)}
  #site-app.mobile-open .site-menu{display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:0;bottom:0;width:calc(100% - 64px);max-width:480px;height:auto;padding:8px var(--page-gutter) 40px;background:var(--white);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
  #site-app.mobile-open .site-menu .nav-item{display:block;height:auto}
@@ -1449,3 +1449,13 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .product-card{display:flex;flex-direction:column}
 .product-card .product-meta{flex:1 0 auto;display:flex;flex-direction:column}
 #site-app .product-card .product-price-row{margin-top:auto;padding-top:var(--space-1)}
+/* Phone menu motion (2026-11-30): the drawer slides in from the left over a fading scrim and slides back out. */
+@media(max-width:880px){
+ #site-app.mobile-open .site-menu{transform:translateX(-100%);transition:transform .48s cubic-bezier(.22,.61,.36,1)}
+ #site-app.mobile-open.menu-shown .site-menu{transform:none}
+ #site-app.mobile-open:before{opacity:0;transition:opacity .48s ease}
+ #site-app.mobile-open.menu-shown:before{opacity:1}
+}
+@media(max-width:880px) and (prefers-reduced-motion:reduce){
+ #site-app.mobile-open .site-menu,#site-app.mobile-open:before{transition:none}
+}

@@ -865,8 +865,16 @@ function navigate(page,product,anchor){
 var timeout;
 function toast(message){var node=document.getElementById("demo-toast");node.textContent=message;node.classList.add("show");clearTimeout(timeout);timeout=setTimeout(function(){node.classList.remove("show");},3500);}
 /* Phone / tablet menu (≤880px): a drawer from the left. The dimmed strip on its right closes it; parents open as accordions. */
-function menuOpen(){var a=document.getElementById("site-app");return !!a&&a.classList.contains("mobile-open");}
-function setMenu(on){var a=document.getElementById("site-app");if(!a)return;a.classList.toggle("mobile-open",on);document.documentElement.classList.toggle("menu-lock",on);
+/* Phone menu: the drawer slides in from the left over a fading scrim and slides back out the same way.
+   .mobile-open puts the drawer on the page; .menu-shown moves it in (removed first on close, so the
+   drawer can slide out before .mobile-open is taken off). */
+var MENU_MS=480,menuTimer=0;
+function menuOpen(){var a=document.getElementById("site-app");return !!a&&a.classList.contains("menu-shown");}
+function setMenu(on){var a=document.getElementById("site-app");if(!a)return;
+ var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ clearTimeout(menuTimer);document.documentElement.classList.toggle("menu-lock",on);
+ if(on){a.classList.add("mobile-open");if(still)a.classList.add("menu-shown");else{void a.offsetWidth;requestAnimationFrame(function(){if(a.classList.contains("mobile-open"))a.classList.add("menu-shown");});}}
+ else{a.classList.remove("menu-shown");if(still)a.classList.remove("mobile-open");else menuTimer=setTimeout(function(){if(!a.classList.contains("menu-shown"))a.classList.remove("mobile-open");},MENU_MS);}
  var b=document.querySelector(".site-menu-mobile");if(b){b.setAttribute("aria-expanded",String(on));b.setAttribute("aria-label",on?L("Close menu","メニューを閉じる"):L("Menu","メニュー"));}}
 window.addEventListener("resize",function(){if(window.innerWidth>880&&menuOpen())setMenu(false);});
 /* Back / forward restores a page from the browser cache: show it with the menu closed. */
