@@ -1309,21 +1309,21 @@ html.site-only #site-app{width:100%;min-height:100vh}
 }
 /* WHY AUX band on tablets and phones: the four photos sit above and below the copy, large enough to
    carry the band (2026-11-30, after Material Kitchen's "Reading Material." block): a third to almost half
-   the screen wide, the outer ones running off the screen edge. The copy keeps clear of them. */
+   the screen wide, the outer ones running off the screen edge. Photos sit close to the copy (a little overlap is fine) so the band stays compact. */
 @media(max-width:880px){
  .why-float{display:block}
- .why-float.f1{top:32px;left:-16px;width:36%;max-width:none}
- .why-float.f2{top:80px;right:-16px;width:26%;max-width:none}
- .why-float.f3{bottom:40px;left:10%;width:26%;max-width:none}
- .why-float.f4{bottom:88px;right:-16px;width:22%;max-width:none}
- .why-band-copy{padding:352px var(--space-4) 336px}
+ .why-float.f1{top:64px;left:-16px;width:32%;max-width:none}
+ .why-float.f2{top:24px;right:-16px;width:24%;max-width:none}
+ .why-float.f3{bottom:32px;left:10%;width:24%;max-width:none}
+ .why-float.f4{bottom:56px;right:-16px;width:20%;max-width:none}
+ .why-band-copy{padding:232px var(--space-4) 224px}
 }
 @media(max-width:552px){
- .why-float.f1{top:24px;width:48%}
- .why-float.f2{top:72px;width:36%}
- .why-float.f3{bottom:32px;left:8%;width:36%}
- .why-float.f4{bottom:80px;width:32%}
- .why-band-copy{padding:272px var(--space-3) 272px}
+ .why-float.f1{top:64px;width:48%}
+ .why-float.f2{top:24px;width:36%}
+ .why-float.f3{bottom:56px;left:8%;width:36%}
+ .why-float.f4{bottom:32px;width:32%}
+ .why-band-copy{padding:208px var(--space-3) 200px}
 }
 
 /* Phone / tablet menu (≤880px): a drawer from the left under the 72px header. A 64px strip on the right shows
