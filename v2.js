@@ -135,7 +135,7 @@ function brandPage(){
   return '<article class="brand-row" id="anchor-'+b.id+'">'+photo(b.photo,"")+
   '<div class="brand-copy">'+(b.logo?'<img class="brand-logo" src="'+img(b.logo)+'" alt="'+b.name+'" width="160" height="96">':'<h2 class="brand-name">'+L(b.name,b.jp)+'</h2>')+
   '<p class="body-md">'+L(b.copy[0],b.copy[1])+'</p>'+
-  '<div class="btn-row"><button type="button" class="btn-outline has-arrow" data-demo="brand">'+L("More","詳しく見る")+'</button></div></div></article>';
+  '<div class="btn-row"><button type="button" class="btn-outline has-arrow" data-demo="brand">'+L("View More","詳しく見る")+'</button></div></div></article>';
  }).join("")+'</div></section>';
 }
 function appHeader(){
@@ -170,14 +170,14 @@ function appHeader(){
 function footer(){
  function grp(title,items){return '<div class="footer-group"><b>'+title+'</b>'+items.map(function(x){return '<button type="button" data-go="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
  return '<footer class="site-footer"><div class="footer-columns">'+
- '<div><img class="footer-logo-image" src="./assets/aux-logo-original.svg" alt="AUX Co., Ltd." width="175" height="20"><p class="footer-intro">'+L("Tools that quietly support the meal, the people and the moments around the table.","食事と人、食卓を囲む時間を静かに支える道具。")+'</p></div>'+
- '<div class="footer-links">'+grp(L("SHOP","商品"),[["shop",L("Shop All","すべての商品")],["tongs",L("Leye TONGS","Leye トング")],["tools",L("Leye Tools","Leye キッチンツール")],["cook",useLabel("cook")],["serve",useLabel("serve")],["table",useLabel("table")]])+
+ '<div><img class="footer-logo-image" src="./assets/aux-logo-original.svg" alt="AUX Co., Ltd." width="175" height="20"><p class="footer-intro">'+L("Tools that quietly support the meals, the people, and the moments around the table.","食事と人、食卓を囲む時間を静かに支える道具。")+'</p></div>'+
+ '<div class="footer-links">'+grp(L("SHOP","商品"),[["shop",L("View All","すべての商品")],["tongs",L("Leye Tongs","Leye トング")],["tools",L("Leye Tools","Leye キッチンツール")],["cook",useLabel("cook")],["serve",useLabel("serve")],["table",useLabel("table")]])+
  grp(L("DISCOVER","AUXを知る"),[["moments",L("MOMENTS","食卓のシーン")],["why",L("WHY AUX","AUXについて")],["brand",L("BRANDS","ブランド")],["business",L("FOR BUSINESS","法人・事業者向け")]])+
- grp(L("SUPPORT","サポート"),[["faq",L("FAQ","よくある質問")],["shipping",L("Shipping","配送")],["returns",L("Returns","返品・返金")],["privacy",L("Privacy Policy","プライバシーポリシー")],["contact",L("Contact","お問い合わせ")]])+'</div>'+
+ grp(L("SUPPORT","サポート"),[["faq",L("FAQ","よくある質問")],["shipping",L("Shipping","配送")],["returns",L("Returns","返品・返金")],["privacy",L("Privacy Policy","プライバシーポリシー")],["contact",L("Contact Us","お問い合わせ")]])+'</div>'+
  '</div><div class="footer-bottom"><span>© 2026 AUX Co., Ltd. All rights reserved.</span></div></footer>';
 }
 var HERO_SLIDES=[
- {id:"fingertip",image:"shinjo-fingertip-1.webp",copy:"A thoughtful grip for small foods and small movements.",jpCopy:"小さな食材も指先のようにつまめます。"},
+ {id:"fingertip",image:"shinjo-fingertip-1.webp",copy:"Pick up even the tiniest portions as if with your own fingertips.",jpCopy:"小さな食材も指先のようにつまめます。"},
  {id:"noodle",image:"shinjo-noodle-1.webp",copy:"Lift a full portion, down to the last strand.",jpCopy:"ひと束から、最後の一本まで。"},
  {id:"serving",image:"shinjo-serving-1.webp",copy:"From a shared dish to the plate, in one natural movement.",jpCopy:"大皿料理を取り皿へスムーズに取り分けられます。"}
 ];
@@ -191,7 +191,7 @@ function heroHTML(){
    HERO_SLIDES.map(function(h,i){return '<div class="photo-hero-caption'+(i===hi?' is-active':'')+'" data-slide="'+i+'"'+(i===hi?'':' aria-hidden="true"')+'>'+
     (i===hi?'<h1 class="photo-hero-title">':'<p class="photo-hero-title">')+pname(productBy(h.id))+(i===hi?'</h1>':'</p>')+
     '<p class="photo-hero-copy">'+L(h.copy,h.jpCopy)+'</p>'+
-    '<button type="button" class="btn-outline on-photo has-arrow" data-product="'+h.id+'"'+(i===hi?'':' tabindex="-1"')+'>'+L("View product","商品を見る")+'</button></div>';}).join("")+
+    '<button type="button" class="btn-outline on-photo has-arrow" data-product="'+h.id+'"'+(i===hi?'':' tabindex="-1"')+'>'+L("View Product","商品を見る")+'</button></div>';}).join("")+
   '</div>'+
   '<div class="photo-hero-rail"><div class="photo-hero-names" aria-hidden="true">'+HERO_SLIDES.map(function(h,i){return '<div class="photo-hero-name'+(i===hi?' is-active':'')+'" data-slide="'+i+'">'+pname(productBy(h.id)).replace(/^(AUX|Leye) /,"")+'</div>';}).join("")+'</div>'+
    '<div class="photo-hero-pager"><span class="photo-hero-count">0'+(hi+1)+' / 03</span>'+
@@ -245,40 +245,40 @@ function home(){
  /* THE AUX DIFFERENCE: centred statement; photographs scattered behind it as background. */
  '<section class="site-section home-difference scatter-section">'+
  '<div class="scatter-photos" aria-hidden="true">'+scatter.map(function(x,i){return '<div class="scatter-photo s'+(i+1)+'" data-speed="'+x[1]+'">'+photo(x[0],"")+'</div>';}).join("")+'</div>'+
- '<div class="scatter-copy"><h2 class="display-medium">'+L("Different forms<br>for different movements.","使い方に合わせて<br>変えた形状。")+'</h2>'+
- '<p class="body-lg">'+L("Tips that grip noodles, openings that drain oil, and proportions suited to smaller foods. Every detail has a purpose.","麺をつかむ先端、揚げ物の油を切る穴、小さな食材に合うサイズ。使う場面に合わせて細部まで工夫しています。")+'</p>'+
+ '<div class="scatter-copy"><h2 class="display-medium">'+L("Different forms<br>for different usages.","使い方に合わせて<br>変えた形状。")+'</h2>'+
+ '<p class="body-lg">'+L("Tips that grip noodles, openings that drain oil from fried foods, and a size suited for even the tiniest portions. Every detail has a purpose.","麺をつかむ先端、揚げ物の油を切る穴、小さな食材に合うサイズ。使う場面に合わせて細部まで工夫しています。")+'</p>'+
  '<button type="button" class="btn-fill has-arrow" data-go="why">'+L("Why AUX","AUXについて")+'</button></div></section>'+
- '<section class="site-section compact mist home-products">'+sectionHead("",L("Tools worth reaching for.","代表的な商品"),L("A closer look at the tools and the jobs they are made for.","日常のさまざまな動作に寄り添う4つの商品をご紹介します。"))+
- productStrip(featured)+'<div class="btn-row is-centred">'+boutline(L("Shop all products","商品一覧を見る"),"shop")+'</div></section>'+
+ '<section class="site-section compact mist home-products">'+sectionHead("",L("Signature Products","代表的な商品"),L("A closer look at the four tools and the everyday tasks they are made for.","日常のさまざまな動作に寄り添う4つの商品をご紹介します。"))+
+ productStrip(featured)+'<div class="btn-row is-centred">'+boutline(L("View All Products","商品一覧を見る"),"shop")+'</div></section>'+
  '<section class="site-section home-categories">'+sectionHead("",L("COOK. SERVE. TABLE.",phrase("調理。|取り分け。|食卓。")),L("Start with what you want to do, then discover the tools.","調理・取り分け・食卓の用途から商品を探せます。"))+
  categoryCards()+'</section>'+
  '<section class="site-section mist home-third"><div class="split">'+photo("shinjo-fingertip-2.webp","","scroll-zoom")+
  '<div class="split-copy">'+eyebrow(L("THE THIRD UTENSIL","第3の食卓道具"))+
  '<h2 class="display-medium">'+L("Knife.<br>Fork.<br>Tongs.","ナイフ。<br>フォーク。<br>トング。")+'</h2>'+
  '<p class="body-lg">'+L("Small tongs that belong beside the knife and fork<br>—not only in the kitchen.","キッチンだけでなく、ナイフやフォークと一緒に食卓でも使える小さなトングです。")+'</p>'+
- '<div class="btn-row">'+boutline(L("Read more","詳しく読む"),"why",'data-anchor="third"')+'</div></div></div></section>'+
- '<section class="site-section home-moments-section">'+sectionHead(L("MOMENTS","食卓のシーン"),L("From everyday meals to the moments we share.","何気ない日も、大切な日も。"),L("A different way to explore AUX: through the moments around the table.","普段の食事からおもてなしまで、食卓のシーンに合った道具をご紹介します。"),true)+
+ '<div class="btn-row">'+boutline(L("Read More","詳しく読む"),"why",'data-anchor="third"')+'</div></div></div></section>'+
+ '<section class="site-section home-moments-section">'+sectionHead(L("MOMENTS","食卓のシーン"),L("From everyday meals to special ones.","何気ない日も、大切な日も。"),L("A different way to explore AUX: tools for every moment around the table.","普段の食事からおもてなしまで、食卓のシーンに合った道具をご紹介します。"),true)+
  '<div class="home-moments"><div class="home-moment-main" tabindex="0" data-go="moments" data-anchor="everyday">'+photo(D.moments[0].photo,"MOMENTS / everyday")+
  '<div class="moment-home-copy"><h3>'+mTitle(D.moments[0])+'</h3><p>'+mStrap(D.moments[0])+'</p></div><span class="arrow">'+arw()+'</span></div>'+
  '<div class="home-moment-list">'+D.moments.slice(1).map(function(m,i){return '<article tabindex="0" data-go="moments" data-anchor="'+m.id+'">'+photo(m.photo,"MOMENTS / "+m.title)+
  '<div><h3>'+mTitle(m)+'</h3><p>'+mStrap(m)+'</p></div><span class="arrow">'+arw()+'</span></article>';}).join("")+'</div></div></section>'+
  '<section class="b2b-banner home-business"><div>'+
- '<h2 class="display-medium">'+L("Tools designed for attentive service.","お客様を迎える場所にも。")+'</h2>'+
- '<p class="body-md">'+L("Discover how AUX tools fit restaurants, hotels, cafés, events and retail.","レストランやホテル、カフェなどでの業務用利用に加え、小売・卸取引についてもご相談いただけます。")+'</p>'+
+ '<h2 class="display-medium">'+L("Tools designed for hospitality.","お客様を迎える場所にも。")+'</h2>'+
+ '<p class="body-md">'+L("AUX tools are available for restaurants, hotels, and cafés. We also welcome inquiries about retail and wholesale partnerships.","レストランやホテル、カフェなどでの業務用利用に加え、小売・卸取引についてもご相談いただけます。")+'</p>'+
  '<div class="btn-row cta-centre"><button type="button" class="btn-fill has-arrow" data-go="business">'+L("For Business","法人・事業者向け")+'</button></div></div>'+
  photo("istock-1054862736.webp","Hospitality / editorial stock selection")+'</section>'+
- whyBand(L("Precision in every detail.",phrase("使いやすさを|支える|細部の工夫")),L("Considered proportions, precise tips and careful manufacturing help each tool move naturally with the hand.","先端の形や握り心地、仕上げまで。使いやすさを考えて細部を設計しています。"))+
+ whyBand(L("Precision in every detail.",phrase("使いやすさを|支える|細部の工夫")),L("With precise tips, a comfortable grip, and careful finishing, each tool is designed to move naturally with the hand.","先端の形や握り心地、仕上げまで。使いやすさを考えて細部を設計しています。"))+
  note("V1 priority restored: featured-product hero → AUX difference → featured products → category discovery → use-scene discovery → About AUX. New direction adds Third Utensil and Business within this sequence.","V1の基本順序：代表商品のHero→AUXの特徴→代表商品→カテゴリ→MOMENTS→About AUX。今回の方針でTABLEコンテンツ・法人導線を追加。")+'</section></div>';
 }
 function shop(){
  var list=filterList(D.products,"use");
  return '<section class="site-section compact shop-intro"><h1 class="page-display">'+L("All Products","すべての商品")+'</h1>'+
- '<p class="body-lg">'+L("Browse all AUX kitchen tools, or start from COOK, SERVE or TABLE.","AUXのキッチンツールを一覧でご覧いただけます。調理・取り分け・食卓の用途からも探せます。")+'</p></section>'+
+ '<p class="body-lg">'+L("Browse all AUX kitchen tools, or start from COOK, SERVE, or TABLE.","AUXのキッチンツールを一覧でご覧いただけます。調理・取り分け・食卓の用途からも探せます。")+'</p></section>'+
  '<section class="site-section compact shop-categories">'+categoryCards()+'</section>'+
  '<section class="site-section compact" id="anchor-products">'+listingToolbar(D.products,"use")+productGrid(list)+'</section>'+
  '<section class="site-section"><div class="split">'+photo("shinjo-garnish-1.webp","")+
  '<div class="split-copy">'+eyebrow(L("MOMENTS","食卓のシーン"))+'<h2 class="display-medium">'+L("Find the right tool for the moment.",phrase("食卓のシーンから|選ぶ"))+'</h2>'+
- '<p class="body-md">'+L("Everyday meals, shared time, hosting and special occasions. See which tools suit each moment.","毎日の食事から人を招く日、特別な日まで、それぞれのシーンに合う商品をご紹介します。")+'</p>'+
+ '<p class="body-md">'+L("Everyday meals, time together, hosting, and special occasions. See which tools suit each moment.","毎日の食事から人を招く日、特別な日まで、それぞれのシーンに合う商品をご紹介します。")+'</p>'+
  '<div class="btn-row">'+boutline(L("Explore MOMENTS","食卓のシーンを見る"),"moments")+'</div></div></div></section>';
 }
 function collection(id){
@@ -286,37 +286,37 @@ function collection(id){
  var featuredIds={cook:["fry","noodle"],serve:["serving","basting"],table:["fingertip","garnish"]}[id];
  var values={
  cook:[
- ["shinjo-basting-2.webp","Turn & lift","返す・持ち上げる","Turn and lift food in the pan with control.","フライパンで食材を返したり持ち上げたりしやすい形です。"],
- ["shinjo-fry-1.webp","Drain while lifting","つかみながら油を切る","Openings in the Fry Tongs support draining.","食材をつかんだまま余分な油を切れます。"],
- ["shinjo-noodle-1.webp","Grip the last strand","麺を最後までつかむ","Serrated tips help grip noodles, down to the last strand.","先端のギザギザで麺をしっかりつかめます。"]],
+ ["shinjo-basting-2.webp","Turn & lift","返す・持ち上げる","Ergonomically designed for turning and lifting.","フライパンで食材を返したり持ち上げたりしやすい形です。"],
+ ["shinjo-fry-1.webp","Grip & drain","つかみながら油を切る","Drain excess oil while keeping a firm grip on your food.","食材をつかんだまま余分な油を切れます。"],
+ ["shinjo-noodle-1.webp","Grip every last noodle","麺を最後までつかむ","Serrated tips hold noodles firmly.","先端のギザギザで麺をしっかりつかめます。"]],
  serve:[
- ["shinjo-serving-1.webp","Share from one plate","大皿から取り分ける","Make serving from a shared dish feel natural.","大皿料理から取り皿へスムーズに取り分けられます。"],
- ["shinjo-finetip-2.webp","Place with control","狙った位置に盛り付ける","Make small, careful adjustments to every plate.","細い先端で食材を狙った位置に盛り付けられます。"],
- ["shinjo-bread-2.webp","Keep the toppings in place","具材をくずさずに","Lift toast and open sandwiches by the edge, without touching the toppings.","パンの端をつかめるので、トッピングに触れずに取り分けやすくなっています。"]],
+ ["shinjo-serving-1.webp","Share from one platter","大皿から取り分ける","Serve smoothly from shared platters to individual plates.","大皿料理から取り皿へスムーズに取り分けられます。"],
+ ["shinjo-finetip-2.webp","Place with precision","狙った位置に盛り付ける","Fine tips place food exactly where you want it.","細い先端で食材を狙った位置に盛り付けられます。"],
+ ["shinjo-bread-2.webp","Keep toppings intact","具材をくずさずに","Grip the edge of the bread to serve without touching the toppings.","パンの端をつかめるので、トッピングに触れずに取り分けやすくなっています。"]],
  table:[
- ["shinjo-fingertip-1.webp","Sharing at the table","食卓で取り分ける","Pass salad and small bites from the middle of the table.","テーブル中央の料理をそれぞれの皿へ取り分けられます。"],
- ["shinjo-garnish-1.webp","The smaller things","小さな器・小さな食材","A scale that suits small bowls and jars.","小さなボウルや瓶にも入れやすい細い先端です。"],
- ["katou-garnish-use2.webp","At the tea table","お茶の時間にも","From lifting a tea bag to other small jobs at the table.","ティーバッグを取り出すなど、食卓の細かな動作にも使えます。"]]
+ ["shinjo-fingertip-1.webp","Serve at the table","食卓で取り分ける","Pass food from shared dishes to each plate.","テーブル中央の料理をそれぞれの皿へ取り分けられます。"],
+ ["shinjo-garnish-1.webp","Small bowls, small bites","小さな器・小さな食材","Slim tips reach easily into small bowls and jars.","小さなボウルや瓶にも入れやすい細い先端です。"],
+ ["katou-garnish-use2.webp","At teatime, too.","お茶の時間にも","Handy for small things at the table, like lifting out a tea bag.","ティーバッグを取り出すなど、食卓の細かな動作にも使えます。"]]
  }[id];
  return '<div class="collection-banner"><div class="detail-copy">'+
  '<h1 class="page-display">'+useLabel(id)+'</h1><p class="body-lg">'+L(c.lead[0],c.lead[1])+'</p>'+
  '<p class="body-md">'+L(c.body[0],c.body[1])+'</p></div>'+photo(c.photo,id.toUpperCase()+" collection hero")+'</div>'+
- '<section class="site-section">'+sectionHead("",L("Different tools for different movements.",phrase("用途に合わせた|3つの工夫")))+
+ '<section class="site-section">'+sectionHead("",L("Three different features, each with its own purpose.",phrase("用途に合わせた|3つの工夫")))+
  '<div class="collection-value-grid">'+values.map(function(v,i){return '<article>'+photo(v[0],"Physical use / working example")+
  '<h3>'+L(v[1],v[2])+'</h3><p>'+L(v[3],v[4])+'</p></article>';}).join("")+'</div></section>'+
- '<section class="site-section compact mist">'+sectionHead("",L("Start with these tools.","代表的な商品"))+
+ '<section class="site-section compact mist">'+sectionHead("",L({cook:"Cooking Essentials",serve:"Serving Essentials",table:"Table Essentials"}[id],"代表的な商品"))+
  '<div class="featured-pair">'+featuredIds.map(function(x){var p=productBy(x);return card(p,p.thumbScene,p.photos.single);}).join("")+'</div></section>'+
  '<section class="site-section compact" id="anchor-products">'+listingToolbar(matches,"family")+productGrid(filterList(matches,"family"))+'</section>'+
  (id==="table"?'<section class="site-section mist"><div class="split">'+photo("shinjo-fingertip-2.webp","Fingertip at table / THE THIRD UTENSIL")+
- '<div>'+eyebrow(L("KNIFE. FORK. TONGS.","ナイフ。フォーク。トング。"))+'<h2 class="display-medium">'+L("A new place at the table.","食卓に、新しい道具を。")+'</h2><p class="body-md">'+L("Fingertip Tongs feel at home beside the knife and fork.","ナイフやフォークの隣に、ゆびさきトングという新しい選択肢を。")+'</p>'+
+ '<div>'+eyebrow(L("KNIFE. FORK. TONGS.","ナイフ。フォーク。トング。"))+'<h2 class="display-medium">'+L("A new tool for the table.","食卓に、新しい道具を。")+'</h2><p class="body-md">'+L("Set the Fingertip Tongs beside your knife and fork.","ナイフやフォークの隣に、ゆびさきトングという新しい選択肢を。")+'</p>'+
  boutline(L("View Fingertip Tongs","ゆびさきトングを見る"),"pdp",'data-set-product="fingertip"')+'</div></div></section>':"")+
- whyBand(L("Precision made visible.",phrase("用途に合わせた|形状の工夫")),L("Every shape begins with a purpose and is refined through precise metalworking.","使いやすい形をつくるために、日本の金属加工技術を生かしています。"))+
+ whyBand(L("Shaped by purpose.",phrase("用途に合わせた|形状の工夫")),L("Japanese metalworking brings each shape to life, made for everyday use.","使いやすい形をつくるために、日本の金属加工技術を生かしています。"))+
  note("V1 Collection hierarchy restored: hero → use-value trio → featured products → complete listing → About AUX. COOK/SERVE/TABLE can overlap.","V1のCollection構成：Hero→3つの使用価値→代表商品→一覧→About AUX。COOK/SERVE/TABLEは重複掲載可。")+'</section>';
 }
 function family(kind){
  var isT=kind==="tongs";var list=D.products.filter(function(p){return p.family===kind;});
  return '<div class="collection-banner"><div class="detail-copy">'+
- '<h1 class="page-display">'+(isT?L("Leye TONGS","Leye トング"):L("Leye Tools","Leye "+phrase("キッチン|ツール")))+'</h1><p class="body-lg">'+(isT?L("Eleven shapes considered for different gripping movements.","食材や使い方に合わせて、11種類のトングを揃えています。"):L("A small whisk and a grating spoon, for dressings, sauces and finishing touches.","ドレッシングやソースづくり、料理の仕上げに使える小さな泡立て器とおろしスプーンです。"))+'</p></div>'+
+ '<h1 class="page-display">'+(isT?L("Leye Tongs","Leye トング"):L("Leye Tools","Leye "+phrase("キッチン|ツール")))+'</h1><p class="body-lg">'+(isT?L("Eleven tongs, each shaped for different ingredients and uses.","食材や使い方に合わせて、11種類のトングを揃えています。"):L("A small whisk and a grating spoon, for dressings, sauces, and finishing touches.","ドレッシングやソースづくり、料理の仕上げに使える小さな泡立て器とおろしスプーンです。"))+'</p></div>'+
  photo(isT?"shinjo-lineup.webp":"katou-tools-board.webp","Family image / provisional")+'</div>'+
  '<section class="site-section compact">'+
  listingToolbar(list,"use")+productGrid(filterList(list,"use"))+'</section>';
@@ -339,8 +339,8 @@ function chapter(o){
 }
 function moments(){
  return '<div class="brand-page">'+
- editorialOpening("shinjo-fry-2.webp",L("For the moments<br>around the table.","食卓の4つのシーン"),
-  L("Everyday meals, time with others, hosting at home and special celebrations. Find the right tool for each moment—not only for each task.","いつもの食事から特別な日まで、食卓のシーンに合わせて道具を探せます。"),
+ editorialOpening("shinjo-fry-2.webp",L("For the four moments<br>around the table.","食卓の4つのシーン"),
+  L("Everyday meals, time together, hosting at home, and special occasions. Find the right tool for each moment—not only for each task.","いつもの食事から特別な日まで、食卓のシーンに合わせて道具を探せます。"),
   '<div class="moment-jumps has-photos">'+D.moments.map(function(m,i){return '<button type="button" data-anchor="'+m.id+'"><span class="jump-bg" aria-hidden="true"><span style="background-image:url('+img(m.photo)+')"></span></span><span class="jump-title">'+mTitle(m)+'</span><span class="jump-foot"><span class="jump-num">0'+(i+1)+'/</span>'+arw("arw-down")+'</span></button>';}).join("")+'</div>')+
  D.moments.map(function(m,i){
   return chapter({id:m.id,num:"0"+(i+1)+"/",layout:i%2?"offset":"wide",reverse:i===3,photo:m.photo,title:mTitle(m),lead:mStrap(m),body:L(m.body[0],m.body[1]),
@@ -348,7 +348,7 @@ function moments(){
     '</div>'+
     '<div class="moment-related-grid">'+m.products.map(function(id){return card(productBy(id));}).join("")+'</div></div>'});
  }).join("")+
- whyBand(L("Precision behind every moment.",phrase("使いやすさを|支える|設計と技術")),L("Thoughtful shapes and precise metalworking support the moments we share.","用途に合わせた先端や握り心地を、設計と金属加工の技術で実現しています。"))+'</section></div>';
+ whyBand(L("Precision behind every moment.",phrase("使いやすさを|支える|設計と技術")),L("Tips and grips shaped for each use, made possible through careful design and precise metalworking.","用途に合わせた先端や握り心地を、設計と金属加工の技術で実現しています。"))+'</section></div>';
 }
 var BIZ_PHOTOS={
  restaurants:["istock-479169402.webp","shinjo-finetip-2.webp","istock-2226618325.webp","shinjo-long-2.webp"],
@@ -372,6 +372,8 @@ function pdpShow(i){
  i=(i+n)%n;state.galleryIndex=i;
  var main=g.querySelector(".kinto-main img");if(main)main.src=thumbs[i].querySelector("img").getAttribute("src");
  thumbs.forEach(function(t,k){t.classList.toggle("active",k===i);t.setAttribute("aria-pressed",String(k===i));});
+ var row=thumbs[i].parentElement;if(row.scrollWidth>row.clientWidth+1)row.scrollTo({left:Math.max(0,thumbs[i].offsetLeft-(row.clientWidth-thumbs[i].offsetWidth)/2),behavior:"smooth"});
+ if(document.querySelector(".lightbox"))lightboxShow(i);
  g.querySelectorAll(".kinto-dots button").forEach(function(b,k){b.classList.toggle("active",k===i);b.setAttribute("aria-pressed",String(k===i));});
 }
 /* Photo carousels (PDP gallery, FOR BUSINESS sectors) advance every 3s while on screen;
@@ -394,11 +396,59 @@ function bizShow(g,i){
  g.querySelector(".photo img").src=img(shots[i]);
  g.querySelectorAll("[data-biz-index]").forEach(function(b,k){b.classList.toggle("active",k===i);b.setAttribute("aria-pressed",String(k===i));});
 }
+/* Galleries (PDP, FOR BUSINESS, the full-screen photo): swipe sideways on the photo to change it
+   (touch, pen or mouse; vertical scrolling stays with the page). A tap on the PDP photo opens it full screen. */
+var swipe=null;
+document.addEventListener("pointerdown",function(ev){
+ var f=ev.target.closest(".kinto-main,.biz-frame,.lightbox-frame");if(!f||ev.button>0)return;
+ swipe={f:f,x:ev.clientX,y:ev.clientY,id:ev.pointerId};
+},{passive:true});
+document.addEventListener("pointerup",function(ev){
+ if(!swipe||ev.pointerId!==swipe.id)return;var s=swipe;swipe=null;
+ var dx=ev.clientX-s.x,dy=ev.clientY-s.y;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2)return;
+ var step=dx<0?1:-1;s.f.dataset.swiped=String(Date.now());
+ if(s.f.classList.contains("lightbox-frame")){lightboxShow(lightboxIndex+step);return;}
+ var g=s.f.closest(".kinto-gallery,.biz-gallery");if(!g)return;
+ if(g.classList.contains("kinto-gallery"))pdpShow((state.galleryIndex||0)+step);else bizShow(g,Number(g.dataset.index||0)+step);
+ holdGallery(s.f);
+});
+document.addEventListener("pointercancel",function(){swipe=null;});
+document.addEventListener("dragstart",function(ev){if(ev.target.closest&&ev.target.closest(".kinto-main,.biz-frame,.lightbox-frame"))ev.preventDefault();});
+var lightboxIndex=0;
+function lightboxShots(){return [].map.call(document.querySelectorAll(".kinto-thumb img"),function(im){return im.getAttribute("src");});}
+function openLightbox(i){
+ var shots=lightboxShots();if(!shots.length)return;
+ closeLightbox();
+ var box=document.createElement("div");box.className="lightbox";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+ box.setAttribute("aria-label",L("Product photos","商品写真"));
+ box.innerHTML='<button type="button" class="lightbox-close" aria-label="'+L("Close","閉じる")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>'+
+  '<div class="lightbox-frame"><img alt=""></div>'+
+  '<div class="lightbox-nav"><button type="button" class="kinto-arrow prev" data-lightbox-step="-1" aria-label="'+L("Previous image","前の画像")+'">'+arw()+'</button>'+
+  '<span class="lightbox-count" aria-live="polite"></span>'+
+  '<button type="button" class="kinto-arrow next" data-lightbox-step="1" aria-label="'+L("Next image","次の画像")+'">'+arw()+'</button></div>';
+ document.body.appendChild(box);document.documentElement.classList.add("lightbox-lock");
+ lightboxShow(i);box.querySelector(".lightbox-close").focus();
+}
+function lightboxShow(i){
+ var box=document.querySelector(".lightbox"),shots=lightboxShots();if(!box||!shots.length)return;
+ lightboxIndex=(i+shots.length)%shots.length;
+ box.querySelector(".lightbox-frame img").src=shots[lightboxIndex];
+ box.querySelector(".lightbox-count").textContent=(lightboxIndex+1)+" / "+shots.length;
+}
+function closeLightbox(){
+ var box=document.querySelector(".lightbox");if(!box)return;
+ box.remove();document.documentElement.classList.remove("lightbox-lock");
+ var m=document.querySelector(".kinto-main");if(m)m.focus();
+}
+document.addEventListener("keydown",function(ev){
+ if(!document.querySelector(".lightbox"))return;
+ if(ev.key==="Escape")closeLightbox();else if(ev.key==="ArrowRight")lightboxShow(lightboxIndex+1);else if(ev.key==="ArrowLeft")lightboxShow(lightboxIndex-1);
+});
 function business(){
  return '<div class="detail-hero"><div class="detail-copy">'+
  '<h1 class="page-display">'+L("For spaces where<br>people gather.",phrase("飲食店や|宿泊施設にも<br>Leyeの|トングを。"))+'</h1>'+
  '<p class="body-lg">'+L("From professional kitchens to the table, AUX tools support the details of serving and sharing food.","厨房での調理からテーブルサービスまで、さまざまな業務で使える商品を揃えています。")+'</p>'+
- '<div class="btn-row cta-centre"><button type="button" class="btn-fill has-arrow" data-go="contact">'+L("Business inquiries","法人・業務用のお問い合わせ")+'</button>'+'</div></div>'+
+ '<div class="btn-row cta-centre"><button type="button" class="btn-fill has-arrow" data-go="contact">'+L("Business Inquiries","法人・業務用のお問い合わせ")+'</button>'+'</div></div>'+
  photo("istock-2195526262.webp","")+'</div>'+
  '<section class="site-section compact">'+sectionHead("",L("Tools for kitchens, hospitality and retail.",phrase("飲食店・|宿泊施設・|小売店向け")),
  L("Explore kitchen tools and tableware for hospitality, events and retail.","レストランやホテル、カフェ、イベント、小売店などでの用途をご紹介します。"))+
@@ -406,7 +456,7 @@ function business(){
  D.businesses.map(function(b,i){return '<section class="site-section '+(i%2?"mist":"")+'" id="anchor-'+b.id+'"><div class="business-detail '+(i%2?"reverse":"")+'">'+bizGallery(b.id)+
  '<div><h2 class="display-medium">'+L(b.title,phrase(b.jp))+'</h2><p class="body-lg">'+L(b.body[0],b.body[1])+'</p>'+
  '<div class="business-related">'+eyebrow(L("Suggested tools","おすすめの道具"))+'<ul>'+b.products.map(function(id){var p=productBy(id);return '<li><button type="button" data-product="'+id+'">'+photo(p.image,"")+'<span>'+pname(p)+'</span>'+arw()+'</button></li>';}).join("")+'</ul></div>'+
- '<div class="btn-row cta-centre">'+boutline(L("Business & wholesale inquiries",phrase("法人・卸取引について|問い合わせる")),"contact")+'</div></div></div></section>';}).join("")+
+ '<div class="btn-row cta-centre">'+boutline(L("Business & Wholesale Inquiries",phrase("法人・卸取引について|問い合わせる")),"contact")+'</div></div></div></section>';}).join("")+
  whyBand(L("Precision for every service.",phrase("業務でも|使いやすい|道具づくり")),L("Explore the design and metalworking behind every AUX tool.","AUXの商品づくりに生かしている設計や金属加工をご紹介します。"))+'</section>';
 }
 function pdpGallery(p){
@@ -417,7 +467,7 @@ function pdpGallery(p){
  '<div class="kinto-thumbs" role="group" aria-label="'+L("Choose product photo","商品写真を選ぶ")+'">'+shots.map(function(file,i){
  return '<button type="button" class="kinto-thumb'+(idx===i?' active':'')+'" data-gallery-index="'+i+'" aria-label="'+L("View image ","画像を表示 ")+(i+1)+'" aria-pressed="'+(idx===i)+'"><img src="'+img(file)+'" loading="lazy" alt=""></button>';
  }).join("")+'</div>'+
- '<div class="kinto-stage"><div class="kinto-main"><img src="'+img(shots[idx])+'" alt="'+pname(p,1)+'" loading="eager"></div>'+
+ '<div class="kinto-stage"><div class="kinto-main" role="button" tabindex="0" aria-label="'+L("Open the photo full screen","写真を大きく表示")+'"><img src="'+img(shots[idx])+'" alt="'+pname(p,1)+'" loading="eager"></div>'+
  '<div class="kinto-nav"><button class="kinto-arrow prev" type="button" data-gallery-step="-1" aria-label="'+L("Previous image","前の画像")+'">'+arw()+'</button>'+
  '<div class="kinto-dots" role="group" aria-label="'+L("Photo slides","写真のスライド")+'">'+shots.map(function(file,i){
  return '<button type="button" class="'+(i===idx?'active':'')+'" data-gallery-index="'+i+'" aria-label="'+L("Image ","画像 ")+(i+1)+'" aria-pressed="'+(idx===i)+'"><span></span></button>';
@@ -461,10 +511,10 @@ function pdp(){
  '<div class="purchase-assurance">'+
  '<button type="button" data-go="shipping"><b>'+L("SHIPPING","配送")+'</b>'+arw("arw-short")+'</button>'+
  '<button type="button" data-go="returns"><b>'+L("RETURNS","返品")+'</b>'+arw("arw-short")+'</button>'+
- '<button type="button" data-go="faq"><b>'+L("DUTIES & TAXES","関税・税金")+'</b>'+arw("arw-short")+'</button></div>'+
+ '<button type="button" data-go="faq"><b>'+L("DUTIES AND TAXES","関税・税金")+'</b>'+arw("arw-short")+'</button></div>'+
   '<div class="accordion"><details open><summary>'+L("Specifications","仕様")+'</summary>'+pdpSpecs(P.specs)+'</details>'+
- '<details open><summary>'+L("Care and use","お手入れ・使用上の注意")+'</summary><p>'+P.care.map(function(c){return L(c[0],c[1]);}).join(state.lang==="ja"?"":" ")+'</p></details></div>'+
- '<div class="btn-row cta-centre">'+boutline(L("Buying for a business?","法人・業務用はこちら"),"business")+'</div></div></div>'+
+ '<details open><summary>'+L("Use & Care","お手入れ・使用上の注意")+'</summary><p>'+P.care.map(function(c){return L(c[0],c[1]);}).join(state.lang==="ja"?"":" ")+'</p></details></div>'+
+ '<div class="btn-row cta-centre">'+boutline(L("For Business","法人・業務用はこちら"),"business")+'</div></div></div>'+
  '<section class="site-section">'+sectionHead("",L("Made for the movement.","この商品の使い方"),
   L("AUX is shaped to suit the food, the hand and the movement.",p.family==="tools"?"食材や手の動きに合わせて考えた形状。":"食材や動作に合わせて、つかみやすさを考えた形状。"))+
  '<div class="pdp-primary-use"><div class="pdp-primary-photo">'+photo(P.primary[0],"")+'</div>'+
@@ -504,7 +554,7 @@ function pdp(){
  whyBand(L("Precision behind every movement.",phrase("使い心地を|支える精度。")),L("Explore the design and metalworking behind the tool.","AUXの商品づくりをご紹介します。"))+'</section>'+
  '<section class="site-section compact"><h2 class="utility-heading">'+L("Related tools","関連する商品")+'</h2>'+
  productStrip(close.map(function(x){return x.id;}))+
- '<div class="btn-row is-centred">'+boutline(L("Shop all products","商品一覧を見る"),"shop")+'</div>'+
+ '<div class="btn-row is-centred">'+boutline(L("View All Products","商品一覧を見る"),"shop")+'</div>'+
  note("PDP is a shared 13-product template. Price, review, specifications, country-of-origin claims and product photography remain working placeholders.","PDPは13商品で共通テンプレート。価格・レビュー・仕様・製造地・物撮りは確認後に置換。")+'</section>';
 }
 function why(){
@@ -537,7 +587,7 @@ function why(){
  '<section class="site-section compact">'+sectionHead("",L("Find the right tool.","用途から商品を選ぶ"),
  L("Explore the tools behind the story.","調理・取り分け・食卓の用途から商品をご覧いただけます。"))+
  categoryCards()+
- '<div class="btn-row is-centred">'+boutline(L("Shop all products","すべての商品を見る"),"shop")+'</div></section></div>';
+ '<div class="btn-row is-centred">'+boutline(L("View All Products","すべての商品を見る"),"shop")+'</div></section></div>';
 }
 function faq(){
  var rows=[
@@ -550,7 +600,7 @@ function faq(){
  return '<section class="site-section"><div class="support-wrap">'+eyebrow(L("SUPPORT","サポート"))+
  '<h1 class="page-display">'+L("FAQ","よくある質問")+'</h1><p class="body-lg">'+L("Answers to questions about AUX products, orders and care.","商品や配送、お手入れに関するよくあるご質問をまとめています。")+'</p>'+
  '<div class="faq-list">'+rows.map(function(x){return '<details><summary>'+L(x[0],x[1])+'</summary><p>'+L(x[2],x[3])+'</p></details>';}).join("")+'</div>'+
- '<div class="btn-row cta-centre">'+boutline(L("Contact us","お問い合わせ"),"contact")+'</div></div></section>';
+ '<div class="btn-row cta-centre">'+boutline(L("Contact Us","お問い合わせ"),"contact")+'</div></div></section>';
 }
 function policy(kind){
  var ship=kind==="shipping",priv=kind==="privacy",title=ship?L("Shipping & Delivery",phrase("配送|について")):priv?L("Privacy Policy",phrase("プライバシー|ポリシー")):L("Returns & Refunds",phrase("返品・|返金|について"));
@@ -564,27 +614,27 @@ function policy(kind){
   ["Shipping destinations","お届け先","Shipping availability depends on the delivery address selected at checkout.","配送対象地域はお届け先住所により異なります。"],
   ["Shipping costs","送料","Shipping costs vary by destination and order. Review the available options before payment.","送料は配送地域・ご注文内容によって異なります。お支払い前にご確認ください。"],
   ["Delivery times","お届けまでの日数","Delivery time depends on the destination and shipping service selected.","お届けまでの日数は配送地域や選択した配送方法によって異なります。"],
-  ["Duties & taxes","関税・税金","Applicable duties and taxes depend on the destination and shipping terms.","関税・税金は配送先と配送条件によって異なります。"]
+  ["Duties & Taxes","関税・税金","Applicable duties and taxes depend on the destination and shipping terms.","関税・税金は配送先と配送条件によって異なります。"]
  ]:[
-  ["Need a return?","返品のご相談","Please contact our team with your order number and the reason for your return request.","注文番号と返品理由を添えて、お問い合わせください。"],
-  ["Damaged or incorrect item","商品違い・破損","If your item arrives damaged or incorrect, contact us with your order details and photos of the item.","破損や商品違いがあった場合は、注文情報と商品の写真を添えてご連絡ください。"],
-  ["Returning a product","商品の返送","Our support team will explain the next steps after reviewing your request.","お問い合わせ内容を確認のうえ、返送の手順をご案内します。"],
-  ["Refund inquiries","返金について","For questions about a refund, please contact customer support with your order number.","返金についてのご質問は、注文番号を添えてお問い合わせください。"]
+  ["Return requests","返品のご相談","Please contact us with your order number and the reason for your return.","注文番号と返品理由を添えて、お問い合わせください。"],
+  ["Damaged or incorrect item","商品違い・破損","If you receive a damaged or incorrect item, please contact us with your order details and photos of the item.","破損や商品違いがあった場合は、注文情報と商品の写真を添えてご連絡ください。"],
+  ["Return process","商品の返送","After reviewing your request, our customer support team will guide you through the return process.","お問い合わせ内容を確認のうえ、返送の手順をご案内します。"],
+  ["Refund inquiries","返金について","For questions about your refund, please contact us with your order number.","返金についてのご質問は、注文番号を添えてお問い合わせください。"]
  ];
  return '<section class="site-section"><div class="support-wrap">'+eyebrow(L("SUPPORT","サポート"))+
  '<h1 class="page-display">'+title+'</h1>'+
- '<p class="body-lg">'+(ship?L("Everything you need to know about receiving your AUX order.","AUXの商品をお届けするための配送について。"):priv?L("How AUX collects, uses and protects your information.","AUXにおける個人情報の取り扱いについて。"):L("We are here to help with returns and order concerns.","返品・注文内容についてのご相談はこちら。"))+'</p>'+
+ '<p class="body-lg">'+(ship?L("Everything you need to know about receiving your AUX order.","AUXの商品をお届けするための配送について。"):priv?L("How AUX collects, uses and protects your information.","AUXにおける個人情報の取り扱いについて。"):L("We're here to help with returns and any questions about your order.","返品・注文内容についてのご相談はこちら。"))+'</p>'+
  '<dl class="policy-table">'+rows.map(function(r){return '<div class="policy-row"><dt>'+L(r[0],r[1])+'</dt><dd>'+L(r[2],r[3])+'</dd></div>';}).join("")+'</dl>'+
- '<div class="btn-row cta-centre">'+boutline(L("Contact us","お問い合わせ"),"contact")+'</div></div></section>';
+ '<div class="btn-row cta-centre">'+boutline(L("Contact Us","お問い合わせ"),"contact")+'</div></div></section>';
 }
 function contact(){
- return '<section class="site-section"><div class="support-wrap">'+eyebrow("CONTACT")+'<h1 class="page-display">'+L("How can we help?","お問い合わせ")+'</h1><p class="body-lg">'+L("Get in touch about products, orders or business purchasing using the form below.","商品やご注文、法人取引については以下のフォームからお問い合わせください。")+'</p>'+
+ return '<section class="site-section"><div class="support-wrap">'+eyebrow("CONTACT")+'<h1 class="page-display">'+L("How can we help?","お問い合わせ")+'</h1><p class="body-lg">'+L("Use the form below to get in touch about products, orders, or business purchasing.","商品やご注文、法人取引については以下のフォームからお問い合わせください。")+'</p>'+
  '<form class="contact-fields" id="demo-contact"><div class="field"><label>'+L("Name","お名前")+'</label><input type="text" required placeholder=""></div>'+
  '<div class="field"><label>'+L("Email address","メールアドレス")+'</label><input type="email" required></div>'+
  '<div class="field wide"><label>'+L("Inquiry type","お問い合わせ種別")+'</label><span class="select-wrap"><select><option>'+L("Product / order","商品・注文")+'</option><option>'+L("Business / wholesale","法人・卸取引")+'</option><option>'+L("Other","その他")+'</option></select></span></div>'+
  '<div class="field wide"><label>'+L("Message","お問い合わせ内容")+'</label><textarea required></textarea></div>'+
  '<div class="field wide consent"><label><input type="checkbox" required><span>'+L('I agree to the <button type="button" class="consent-link" data-go="privacy">Privacy Policy</button>.','<button type="button" class="consent-link" data-go="privacy">プライバシーポリシー</button>に同意します。')+'</span></label></div>'+
- '<div class="field wide submit"><button class="btn-fill" type="submit">'+L("SEND MESSAGE","送信")+'</button></div></form>'+
+ '<div class="field wide submit"><button class="btn-fill" type="submit">'+L("Send Message","送信")+'</button></div></form>'+
  note("This is a nonfunctional wireframe form. Do not use for real inquiries.","これは説明用のフォームで、送信処理は実装していません。")+'</div></section>';
 }
 function content(){
@@ -778,6 +828,7 @@ function render(){
  document.documentElement.lang=state.lang;
  document.getElementById("site-app").innerHTML=appHeader()+'<div class="site-content">'+content()+'</div>'+footer();
  if(menuOpen())setMenu(true);  /* a language change re-renders the header while the menu is open */
+ closeLightbox();
  renderRail();
  document.querySelectorAll("[data-lang]").forEach(function(x){x.classList.toggle("active",x.dataset.lang===state.lang);});
   document.getElementById("rail-toggle").textContent=document.getElementById("app").classList.contains("no-rail")?L("SHOW PAGES","ページ一覧を表示"):L("HIDE PAGES","ページ一覧を隠す");
@@ -808,6 +859,13 @@ function setMenu(on){var a=document.getElementById("site-app");if(!a)return;a.cl
  var b=document.querySelector(".site-menu-mobile");if(b){b.setAttribute("aria-expanded",String(on));b.setAttribute("aria-label",on?L("Close menu","メニューを閉じる"):L("Menu","メニュー"));}}
 window.addEventListener("resize",function(){if(window.innerWidth>880&&menuOpen())setMenu(false);});
 document.addEventListener("click",function(ev){
+ if(ev.target.closest(".lightbox")){
+  if(ev.target.closest(".lightbox-close")||ev.target.classList.contains("lightbox-frame"))closeLightbox();
+  var ls=ev.target.closest("[data-lightbox-step]");if(ls)lightboxShow(lightboxIndex+Number(ls.dataset.lightboxStep));
+  return;
+ }
+ var km=ev.target.closest(".kinto-main");
+ if(km){if(Date.now()-Number(km.dataset.swiped||0)>400)openLightbox(state.galleryIndex||0);return;}
  if(menuOpen()){
   if(ev.target===document.getElementById("site-app")){setMenu(false);return;}  /* the dimmed strip (#site-app::before) */
   var parent=ev.target.closest(".site-menu .nav-parent");
@@ -842,7 +900,7 @@ document.addEventListener("click",function(ev){
 });
 document.addEventListener("change",function(ev){if(ev.target.matches("[data-list-sort]")){state.sort=ev.target.value;render();var el=document.getElementById("list-sort");if(el)el.focus();}});
 document.addEventListener("submit",function(ev){if(ev.target.id==="demo-contact"){ev.preventDefault();toast(L("Preview only. No message has been sent.","説明用フォームです。送信されていません。"));}});
-document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[role=link][data-product],article[data-go]")){ev.preventDefault();ev.target.click();}});
+document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[role=link][data-product],article[data-go],.kinto-main")){ev.preventDefault();ev.target.click();}});
 window.addEventListener("popstate",function(){var qp=new URLSearchParams(location.search);state.page=ABOUT_SECTIONS[qp.get("page")]?"why":(qp.get("page")||"home");state.whyAnchor=ABOUT_SECTIONS[qp.get("page")]||(state.page==="why"&&ABOUT_SECTIONS[qp.get("section")]?qp.get("section"):null);state.lang=qp.get("lang")==="ja"?"ja":"en";state.product=qp.get("product")||"fingertip";render();});
 render();
 if(state.whyAnchor)requestAnimationFrame(function(){var el=document.getElementById("anchor-"+state.whyAnchor);if(el)el.scrollIntoView({block:"start"});});
