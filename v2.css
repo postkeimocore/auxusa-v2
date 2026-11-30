@@ -1364,3 +1364,57 @@ html.site-only #site-app{width:100%;min-height:100vh}
 @media(max-width:880px){
  .chapter-copy{row-gap:16px}
 }
+
+/* ============================================================
+   2026-11-30 review
+   ============================================================ */
+/* PDP on tablets and phones: the gallery stacks above the buy box. The main photo runs the full
+   page width at 3:2 (KINTO's phone layout); bar and thumbnails follow on the page gutter, with the
+   same space above and below the bar. Photos are one group, label + name + lead the next. */
+@media(max-width:880px){
+ .pdp-layout{grid-template-columns:minmax(0,1fr)}
+ #site-app .kinto-gallery{display:flex;flex-direction:column-reverse;gap:0;padding:0;min-height:0;min-width:0}
+ #site-app .kinto-stage{width:100%;height:auto}
+ .kinto-nav{padding:0 var(--space-1)}
+ #site-app .kinto-nav .kinto-dots{min-width:0;flex:0 1 auto}
+ #site-app .kinto-dots button{flex:0 1 32px;width:32px;min-width:8px}
+ #site-app .kinto-thumbs{flex-direction:row;width:100%;gap:8px;overflow-x:auto;padding:0 var(--page-gutter);contain:none;-webkit-mask-image:none;mask-image:none}
+ #site-app .kinto-thumb{flex:0 0 56px;width:56px;height:56px}
+ #site-app .pdp-buy{padding:var(--space-4) var(--page-gutter) var(--space-6)}
+ #site-app .pdp-buy .section-label{margin-bottom:var(--space-1)}
+}
+/* Swipe and tap on gallery photos (see the gallery script); vertical scrolling stays with the page. */
+.kinto-main,.biz-frame{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.kinto-main{cursor:zoom-in}
+.kinto-main:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* Full-screen product photo. */
+.lightbox{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:var(--white)}
+.lightbox-frame{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.lightbox-frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:var(--space-8) 0 0}
+.lightbox-frame img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lightbox-close{position:absolute;top:var(--space-1);right:var(--space-1);z-index:1;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lightbox-close svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lightbox-nav{display:flex;align-items:center;justify-content:space-between;padding:var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom,0px))}
+#site-app .lightbox-nav .kinto-arrow,.lightbox-nav .kinto-arrow{position:static;transform:none;width:48px;height:48px;color:var(--ink);mix-blend-mode:normal}
+.lightbox-count{font-size:12px;line-height:16px;letter-spacing:var(--tracking-index);color:var(--muted);font-variant-numeric:tabular-nums}
+html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
+/* Quantity: a shorter box (40px). */
+.qty-row .qty-control button{width:40px;height:40px}
+/* SHIPPING / RETURNS / DUTIES AND TAXES: more room between the links. */
+@media(max-width:1168px){.purchase-assurance{gap:var(--space-3) var(--space-5)}}
+/* Photo + heading + text groups (PDP "how to use" and details, COOK / SERVE / TABLE trio, WHY AUX forms)
+   on tablets and phones: 64px between groups so each text reads with its own photo, and the heading
+   one step above the text (20px). */
+@media(max-width:880px){
+ .collection-value-grid,.pdp-use-trio,.aux-form-gallery,.feature-trio{row-gap:var(--space-8)}
+ #site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3{font-size:20px;line-height:32px;margin:16px 0 8px}
+}
+/* WHY AUX band on tablets and phones: the photo background runs the full page width. */
+@media(max-width:880px){.site-section.why-band-section{padding-inline:0}}
+/* Footer on tablets and phones: logo and line centred on the page; the line runs at full width. */
+@media(max-width:880px){
+ .footer-columns>div:first-child{align-self:stretch;text-align:center}
+ .footer-logo-image{margin-inline:auto}
+ .footer-intro{max-width:none}
+}
+
