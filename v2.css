@@ -23,6 +23,8 @@
   /* Quiet type volume (2026-10-14 brush-up): photography leads, type stays low.
      The only large setting is --fs-statement, reserved for one brand statement per page. */
   --fs-card-title:16px; --lh-card-title:24px;
+  /* Client exception (2026-11-30): headings of photo + heading + text groups are 18px, off the 4px steps. */
+  --fs-group-title:18px; --lh-group-title:24px;
   --fs-lead:16px; --lh-lead:32px;
   --fs-h3:24px; --lh-h3:32px;
   --fs-h2:32px; --lh-h2:40px;
@@ -1279,9 +1281,13 @@ html.site-only #site-app{width:100%;min-height:100vh}
    2026-11-18 design fixes
    ============================================================ */
 /* Product boxes that open a product page carry the arrow (cards, comparison). */
-.product-card .product-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:16px}
+.product-card .product-meta{display:block;margin-top:16px}
+/* Product card (2026-11-30): the name runs the full width of the photo; the arrow sits on the price row, opposite the price. */
+.product-card .product-price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+#site-app .product-card .product-price-row .price{margin-top:0}
 #site-app .product-card .product-meta h3{margin:0}
-.product-card .product-meta .arw,.compare-name .arw{margin-top:4px}
+.compare-name .arw{margin-top:4px}
+.product-card .product-price-row .arw{flex:none}
 .compare-name{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:16px 0}
 #site-app .compare-name h3{margin:0}
 /* Category doorways (HOME, SHOP ALL, WHY AUX): the photo keeps its own 3:2 shape at the column width. */
@@ -1407,7 +1413,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
    one step above the text (20px). */
 @media(max-width:880px){
  .collection-value-grid,.pdp-use-trio,.aux-form-gallery,.feature-trio,.form-collage{row-gap:var(--space-8)}
- #site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3,#site-app .form-collage h3{font-size:20px;line-height:32px;margin:16px 0 8px}
+ #site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3,#site-app .form-collage h3{margin:16px 0 8px}
  .form-collage figcaption{margin-top:0}
 }
 /* WHY AUX band on tablets and phones: the photo background runs the full page width. */
@@ -1419,3 +1425,13 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
  .footer-intro{max-width:none}
 }
 
+
+/* Photo + heading + text groups: heading 18px / 24px at every width (client 2026-11-30; 18px is off the
+   4px type steps on purpose — 16px read the same as the text, 20px stood out too much on phones). */
+#site-app .collection-value-grid h3,#site-app .pdp-use-trio h3,#site-app .aux-form-gallery h3,#site-app .feature-trio h3,#site-app .form-collage h3{font-size:var(--fs-group-title);line-height:var(--lh-group-title)}
+/* PDP "how to use", first photo stacked (phones): photo → heading → text spaced like the groups below (16px, 8px). */
+@media(max-width:600px){
+ .pdp-primary-use{gap:var(--space-2)}
+ #site-app .pdp-primary-copy .body-md{margin-top:var(--space-1)}
+}
+.nb{white-space:nowrap}

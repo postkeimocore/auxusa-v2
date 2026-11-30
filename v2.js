@@ -32,7 +32,8 @@ function L(en,ja){return state.lang==="ja"?ja:en;}
    Japanese headings wrap only at the | phrase marks in the data (no breaks inside a word). */
 function plain(s){return String(s).replace(/\|/g,"");}
 function phrase(s){s=String(s);return s.indexOf("|")<0?s:'<span class="jp-phrase">'+s.replace(/\|/g,"<wbr>")+'</span>';}
-function pname(p,text){return L(p.name,"Leye "+(text?plain(p.jp):phrase(p.jp)));}
+/* ® stays on the line of the letter before it (it wrapped alone on narrow cards). */
+function pname(p,text){return L(p.name,"Leye "+(text?plain(p.jp):phrase(p.jp).replace(/(.)®/,'<span class="nb">$1®</span>')));}
 var USE_JA={cook:"調理",serve:"取り分け",table:"食卓"};
 function price(p){return p.price||D.price;}
 function useLabel(id){return L(id.toUpperCase(),USE_JA[id]);}
@@ -103,8 +104,7 @@ function thumbPhoto(main,alt){return '<div class="photo contain has-alt"><img sr
 function card(p,image,alt){
  return '<article class="product-card" role="link" tabindex="0" data-product="'+p.id+'">'+
    thumbPhoto(typeof image==="string"?image:p.thumb,typeof alt==="string"?alt:p.image)+
-   '<div class="product-meta"><h3>'+pname(p)+'</h3>'+arw()+'</div>'+
-   '<div class="price">$20.00</div>'+
+   '<div class="product-meta"><h3>'+pname(p)+'</h3><div class="product-price-row"><div class="price">$20.00</div>'+arw()+'</div></div>'+
  '</article>';
 }
 function productGrid(products){

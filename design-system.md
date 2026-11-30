@@ -384,4 +384,7 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 - **Photo + heading + text groups** (PDP use trio and details, COOK / SERVE / TABLE trio, WHY AUX forms — `.form-collage`) on tablets and phones: 64px between groups, heading 20px / 32px (body 16px).
 - **WHY AUX band** on tablets and phones: no side gutter — the photo background runs the full page width.
 - **Footer** on tablets and phones: logo and line centred on the page, the line at full width (no 232px measure); the link columns are unchanged.
+- **Group headings 18px / 24px at every width** (client, 2026-11-30): `--fs-group-title` / `--lh-group-title`, a named exception to the 4px type steps — 16px read the same as the text, 20px stood out too much on phones. Applies to the PDP use trio and details, COOK / SERVE / TABLE trio and WHY AUX forms.
+- **PDP first "how to use" photo, stacked (≤600px):** photo → heading 16px, heading → text 8px, like the groups below it.
+- **Product card:** the name runs the full width of the photo; the arrow moved down to the price row, opposite the price. In Japanese names the ® keeps to the letter before it.
 
