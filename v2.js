@@ -46,9 +46,9 @@ function bline(text,page,attrs){return '<button type="button" class="btn-line" d
 /* Harpoon arrow (line + upper barb). Long variant for category doorways. */
 function arw(cls){return '<span class="arw'+(cls?' '+cls:'')+'" aria-hidden="true"></span>';}
 var CATEGORIES=[
- ["cook","shinjo-basting-1.webp","Made for cooking movements.","調理の動作に合わせた道具。"],
- ["serve","shinjo-serving-2.webp","Made for plating and sharing.","盛り付け・取り分けに。"],
- ["table","shinjo-mini-1.webp","Made for the table.","食卓の細かな動きに。"]
+ ["cook","basting-1.webp","Made for cooking movements.","調理の動作に合わせた道具。"],
+ ["serve","serving-2.webp","Made for plating and sharing.","盛り付け・取り分けに。"],
+ ["table","mini-1.webp","Made for the table.","食卓の細かな動きに。"]
 ];
 /* One category-doorway component for HOME, SHOP ALL and WHY AUX. */
 function categoryCards(){
@@ -117,7 +117,7 @@ function productStrip(ids){
 var LOGO=new URLSearchParams(location.search).get("logo")||"";
 /* AUX Co., Ltd. brands (sample page modelled on aux-ltd.co.jp/brand). Sub-pages are not built yet. */
 var BRANDS=[
- {id:"leye",name:"Leye",jp:"Leye",logo:"brand-leye-logo.svg",photo:"shinjo-lineup.webp",copy:["Precision tongs and kitchen tools, engineered in Japan.","日本で設計したトングやキッチンツールを展開しています。"]},
+ {id:"leye",name:"Leye",jp:"Leye",logo:"brand-leye-logo.svg",photo:"lineup.webp",copy:["Precision tongs and kitchen tools, engineered in Japan.","日本で設計したトングやキッチンツールを展開しています。"]},
  {id:"teppan",name:"OTONA no TEPPAN",jp:"大人の鉄板",logo:"brand-otona-teppan-logo.svg",photo:"brand-otona-teppan-thumb.webp",copy:["A griddle series that brings out the best in every ingredient.","食材の魅力を最大限に引き出す「大人の鉄板」シリーズ"]},
  {id:"yakizakana",name:"OTONA no YAKIZAKANA",jp:"大人の焼魚",logo:"brand-otona-yakizakana-logo.svg",photo:"brand-otona-yakizakana-thumb.webp",copy:["Made to grill fish with crisp skin, the way a charcoal shichirin does.","目指したのは、七輪で焼き上げた皮パリの焼き魚"]},
  {id:"ishiyakiimo",name:"OTONA no ISHIYAKIIMO",jp:"大人の石焼芋",logo:"brand-otona-ishiyakiimo-logo.svg",photo:"brand-otona-ishiyakiimo-thumb.webp",copy:["Bring the rich flavor of stone-roasted sweet potatoes into your home.","大人をしあわせにする石焼芋。濃密で甘い本格的な石焼き芋をご自宅で。"]},
@@ -177,9 +177,9 @@ function footer(){
  '</div><div class="footer-bottom"><span>© 2026 AUX Co., Ltd. All rights reserved.</span></div></footer>';
 }
 var HERO_SLIDES=[
- {id:"fingertip",image:"shinjo-fingertip-1.webp",copy:"Pick up even the tiniest portions as if with your own fingertips.",jpCopy:"小さな食材も指先のようにつまめます。"},
- {id:"noodle",image:"shinjo-noodle-1.webp",copy:"Lift a full portion, down to the last strand.",jpCopy:"ひと束から、最後の一本まで。"},
- {id:"serving",image:"shinjo-serving-1.webp",copy:"From a shared dish to the plate, in one natural movement.",jpCopy:"大皿料理を取り皿へスムーズに取り分けられます。"}
+ {id:"fingertip",image:"fingertip-1.webp",copy:"Pick up even the tiniest portions as if with your own fingertips.",jpCopy:"小さな食材も指先のようにつまめます。"},
+ {id:"noodle",image:"noodle-1.webp",copy:"Lift a full portion, down to the last strand.",jpCopy:"ひと束から、最後の一本まで。"},
+ {id:"serving",image:"serving-1.webp",copy:"From a shared dish to the plate, in one natural movement.",jpCopy:"大皿料理を取り皿へスムーズに取り分けられます。"}
 ];
 /* HOME hero. All three slides are stacked and cross-dissolve; the active photo slowly
    zooms in. The pager is three vertical bars: the active bar fills with ink over the slide
@@ -224,10 +224,10 @@ function bindHero(){
 }
 /* WHY AUX doorway band (HOME, COOK / SERVE / TABLE, PDP): a content-width photo background
    with a few photos scattered over it and the statement centred. Returns an open section. */
-var WHY_FLOATS=[["shinjo-long-1.webp","f1",".05"],["shinjo-bread-thumb.webp","f2","-.06"],["shinjo-scoop-thumb.webp","f3",".07"],["shinjo-finetip-thumb.webp","f4","-.04"]];
+var WHY_FLOATS=[["long-1.webp","f1",".05"],["bread-thumb.webp","f2","-.06"],["scoop-thumb.webp","f3",".07"],["finetip-thumb.webp","f4","-.04"]];
 function whyBand(title,text){
  return '<section class="site-section why-band-section"><div class="why-band">'+
-  '<div class="why-band-bg" aria-hidden="true">'+photo("shinjo-lineup.webp","")+'</div>'+
+  '<div class="why-band-bg" aria-hidden="true">'+photo("lineup.webp","")+'</div>'+
   WHY_FLOATS.map(function(f){return '<div class="why-float '+f[1]+'" data-drift="'+f[2]+'" aria-hidden="true">'+photo(f[0],"")+'</div>';}).join("")+
   '<div class="why-band-copy">'+eyebrow(L("WHY AUX","AUXについて"))+'<h2 class="page-display">'+title+'</h2><p class="body-lg">'+text+'</p>'+
   '<div class="btn-row is-centred"><button type="button" class="btn-outline on-photo has-arrow" data-go="why">'+L("Why AUX","AUXについて")+'</button></div></div>'+
@@ -236,11 +236,11 @@ function whyBand(title,text){
 function home(){
  var featured=["fingertip","noodle","serving","whisk"];
  var categories=[
-  ["cook","shinjo-basting-1.webp","Made for cooking movements.","調理の動作に合わせた道具。"],
-  ["serve","shinjo-serving-2.webp","Made for plating and sharing.","盛り付け・取り分けに。"],
-  ["table","shinjo-mini-1.webp","Made for the table.","食卓の細かな動きに。"]
+  ["cook","basting-1.webp","Made for cooking movements.","調理の動作に合わせた道具。"],
+  ["serve","serving-2.webp","Made for plating and sharing.","盛り付け・取り分けに。"],
+  ["table","mini-1.webp","Made for the table.","食卓の細かな動きに。"]
  ];
- var scatter=[["shinjo-fry-thumb.webp",".08"],["shinjo-garnish-thumb.webp","-.06"],["shinjo-noodle-1.webp",".06"],["shinjo-mini-thumb.webp","-.06"],["shinjo-grating-thumb.webp",".06"]];
+ var scatter=[["fry-thumb.webp",".08"],["garnish-thumb.webp","-.06"],["noodle-1.webp",".06"],["mini-thumb.webp","-.06"],["grating-thumb.webp",".06"]];
  return '<div class="home-page">'+heroHTML()+
  /* THE AUX DIFFERENCE: centred statement; photographs scattered behind it as background. */
  '<section class="site-section home-difference scatter-section">'+
@@ -252,7 +252,7 @@ function home(){
  productStrip(featured)+'<div class="btn-row is-centred">'+boutline(L("View All Products","商品一覧を見る"),"shop")+'</div></section>'+
  '<section class="site-section home-categories">'+sectionHead("",L("COOK. SERVE. TABLE.",phrase("調理。|取り分け。|食卓。")),L("Start with what you want to do, then discover the tools.","調理・取り分け・食卓の用途から商品を探せます。"))+
  categoryCards()+'</section>'+
- '<section class="site-section mist home-third"><div class="split">'+photo("shinjo-fingertip-2.webp","","scroll-zoom")+
+ '<section class="site-section mist home-third"><div class="split">'+photo("fingertip-2.webp","","scroll-zoom")+
  '<div class="split-copy">'+eyebrow(L("THE THIRD UTENSIL","第3の食卓道具"))+
  '<h2 class="display-medium">'+L("Knife.<br>Fork.<br>Tongs.","ナイフ。<br>フォーク。<br>トング。")+'</h2>'+
  '<p class="body-lg">'+L("Small tongs that belong beside the knife and fork<br>—not only in the kitchen.","キッチンだけでなく、ナイフやフォークと一緒に食卓でも使える小さなトングです。")+'</p>'+
@@ -276,7 +276,7 @@ function shop(){
  '<p class="body-lg">'+L("Browse all AUX kitchen tools, or start from COOK, SERVE, or TABLE.","AUXのキッチンツールを一覧でご覧いただけます。調理・取り分け・食卓の用途からも探せます。")+'</p></section>'+
  '<section class="site-section compact shop-categories">'+categoryCards()+'</section>'+
  '<section class="site-section compact" id="anchor-products">'+listingToolbar(D.products,"use")+productGrid(list)+'</section>'+
- '<section class="site-section"><div class="split">'+photo("shinjo-garnish-1.webp","")+
+ '<section class="site-section"><div class="split">'+photo("garnish-1.webp","")+
  '<div class="split-copy">'+eyebrow(L("MOMENTS","食卓のシーン"))+'<h2 class="display-medium">'+L("Find the right tool for the moment.",phrase("食卓のシーンから|選ぶ"))+'</h2>'+
  '<p class="body-md">'+L("Everyday meals, time together, hosting, and special occasions. See which tools suit each moment.","毎日の食事から人を招く日、特別な日まで、それぞれのシーンに合う商品をご紹介します。")+'</p>'+
  '<div class="btn-row">'+boutline(L("Explore MOMENTS","食卓のシーンを見る"),"moments")+'</div></div></div></section>';
@@ -286,17 +286,17 @@ function collection(id){
  var featuredIds={cook:["fry","noodle"],serve:["serving","basting"],table:["fingertip","garnish"]}[id];
  var values={
  cook:[
- ["shinjo-basting-2.webp","Turn & lift","返す・持ち上げる","Ergonomically designed for turning and lifting.","フライパンで食材を返したり持ち上げたりしやすい形です。"],
- ["shinjo-fry-1.webp","Grip & drain","つかみながら油を切る","Drain excess oil while keeping a firm grip on your food.","食材をつかんだまま余分な油を切れます。"],
- ["shinjo-noodle-1.webp","Grip every last noodle","麺を最後までつかむ","Serrated tips hold noodles firmly.","先端のギザギザで麺をしっかりつかめます。"]],
+ ["basting-2.webp","Turn & lift","返す・持ち上げる","Ergonomically designed for turning and lifting.","フライパンで食材を返したり持ち上げたりしやすい形です。"],
+ ["fry-1.webp","Grip & drain","つかみながら油を切る","Drain excess oil while keeping a firm grip on your food.","食材をつかんだまま余分な油を切れます。"],
+ ["noodle-1.webp","Grip every last noodle","麺を最後までつかむ","Serrated tips hold noodles firmly.","先端のギザギザで麺をしっかりつかめます。"]],
  serve:[
- ["shinjo-serving-1.webp","Share from one platter","大皿から取り分ける","Serve smoothly from shared platters to individual plates.","大皿料理から取り皿へスムーズに取り分けられます。"],
- ["shinjo-finetip-2.webp","Place with precision","狙った位置に盛り付ける","Fine tips place food exactly where you want it.","細い先端で食材を狙った位置に盛り付けられます。"],
- ["shinjo-bread-2.webp","Keep toppings intact","具材をくずさずに","Grip the edge of the bread to serve without touching the toppings.","パンの端をつかめるので、トッピングに触れずに取り分けやすくなっています。"]],
+ ["serving-1.webp","Share from one platter","大皿から取り分ける","Serve smoothly from shared platters to individual plates.","大皿料理から取り皿へスムーズに取り分けられます。"],
+ ["finetip-2.webp","Place with precision","狙った位置に盛り付ける","Fine tips place food exactly where you want it.","細い先端で食材を狙った位置に盛り付けられます。"],
+ ["bread-2.webp","Keep toppings intact","具材をくずさずに","Grip the edge of the bread to serve without touching the toppings.","パンの端をつかめるので、トッピングに触れずに取り分けやすくなっています。"]],
  table:[
- ["shinjo-fingertip-1.webp","Serve at the table","食卓で取り分ける","Pass food from shared dishes to each plate.","テーブル中央の料理をそれぞれの皿へ取り分けられます。"],
- ["shinjo-garnish-1.webp","Small bowls, small bites","小さな器・小さな食材","Slim tips reach easily into small bowls and jars.","小さなボウルや瓶にも入れやすい細い先端です。"],
- ["katou-garnish-use2.webp","At teatime, too.","お茶の時間にも","Handy for small things at the table, like lifting out a tea bag.","ティーバッグを取り出すなど、食卓の細かな動作にも使えます。"]]
+ ["fingertip-1.webp","Serve at the table","食卓で取り分ける","Pass food from shared dishes to each plate.","テーブル中央の料理をそれぞれの皿へ取り分けられます。"],
+ ["garnish-1.webp","Small bowls, small bites","小さな器・小さな食材","Slim tips reach easily into small bowls and jars.","小さなボウルや瓶にも入れやすい細い先端です。"],
+ ["garnish-use2.webp","At teatime, too.","お茶の時間にも","Handy for small things at the table, like lifting out a tea bag.","ティーバッグを取り出すなど、食卓の細かな動作にも使えます。"]]
  }[id];
  return '<div class="collection-banner"><div class="detail-copy">'+
  '<h1 class="page-display">'+useLabel(id)+'</h1><p class="body-lg">'+L(c.lead[0],c.lead[1])+'</p>'+
@@ -307,7 +307,7 @@ function collection(id){
  '<section class="site-section compact mist">'+sectionHead("",L({cook:"Cooking Essentials",serve:"Serving Essentials",table:"Table Essentials"}[id],"代表的な商品"))+
  '<div class="featured-pair">'+featuredIds.map(function(x){var p=productBy(x);return card(p,p.thumbScene,p.photos.single);}).join("")+'</div></section>'+
  '<section class="site-section compact" id="anchor-products">'+listingToolbar(matches,"family")+productGrid(filterList(matches,"family"))+'</section>'+
- (id==="table"?'<section class="site-section mist"><div class="split">'+photo("shinjo-fingertip-2.webp","Fingertip at table / THE THIRD UTENSIL")+
+ (id==="table"?'<section class="site-section mist"><div class="split">'+photo("fingertip-2.webp","Fingertip at table / THE THIRD UTENSIL")+
  '<div>'+eyebrow(L("KNIFE. FORK. TONGS.","ナイフ。フォーク。トング。"))+'<h2 class="display-medium">'+L("A new tool for the table.","食卓に、新しい道具を。")+'</h2><p class="body-md">'+L("Set the Fingertip Tongs beside your knife and fork.","ナイフやフォークの隣に、ゆびさきトングという新しい選択肢を。")+'</p>'+
  boutline(L("View Fingertip Tongs","ゆびさきトングを見る"),"pdp",'data-set-product="fingertip"')+'</div></div></section>':"")+
  whyBand(L("Shaped by purpose.",phrase("用途に合わせた|形状の工夫")),L("Japanese metalworking brings each shape to life, made for everyday use.","使いやすい形をつくるために、日本の金属加工技術を生かしています。"))+
@@ -317,7 +317,7 @@ function family(kind){
  var isT=kind==="tongs";var list=D.products.filter(function(p){return p.family===kind;});
  return '<div class="collection-banner"><div class="detail-copy">'+
  '<h1 class="page-display">'+(isT?L("Leye Tongs","Leye トング"):L("Leye Tools","Leye "+phrase("キッチン|ツール")))+'</h1><p class="body-lg">'+(isT?L("Eleven tongs, each shaped for different ingredients and uses.","食材や使い方に合わせて、11種類のトングを揃えています。"):L("A small whisk and a grating spoon, for dressings, sauces, and finishing touches.","ドレッシングやソースづくり、料理の仕上げに使える小さな泡立て器とおろしスプーンです。"))+'</p></div>'+
- photo(isT?"shinjo-lineup.webp":"katou-tools-board.webp","Family image / provisional")+'</div>'+
+ photo(isT?"lineup.webp":"tools-board.webp","Family image / provisional")+'</div>'+
  '<section class="site-section compact">'+
  listingToolbar(list,"use")+productGrid(filterList(list,"use"))+'</section>';
 }
@@ -339,7 +339,7 @@ function chapter(o){
 }
 function moments(){
  return '<div class="brand-page">'+
- editorialOpening("shinjo-fry-2.webp",L("For the four moments<br>around the table.","食卓の4つのシーン"),
+ editorialOpening("fry-2.webp",L("For the four moments<br>around the table.","食卓の4つのシーン"),
   L("Everyday meals, time together, hosting at home, and special occasions. Find the right tool for each moment—not only for each task.","いつもの食事から特別な日まで、食卓のシーンに合わせて道具を探せます。"),
   '<div class="moment-jumps has-photos">'+D.moments.map(function(m,i){return '<button type="button" data-anchor="'+m.id+'"><span class="jump-bg" aria-hidden="true"><span style="background-image:url('+img(m.photo)+')"></span></span><span class="jump-title">'+mTitle(m)+'</span><span class="jump-foot"><span class="jump-num">0'+(i+1)+'/</span>'+arw("arw-down")+'</span></button>';}).join("")+'</div>')+
  D.moments.map(function(m,i){
@@ -351,11 +351,11 @@ function moments(){
  whyBand(L("Precision behind every moment.",phrase("使いやすさを|支える|設計と技術")),L("Tips and grips shaped for each use, made possible through careful design and precise metalworking.","用途に合わせた先端や握り心地を、設計と金属加工の技術で実現しています。"))+'</section></div>';
 }
 var BIZ_PHOTOS={
- restaurants:["istock-479169402.webp","shinjo-finetip-2.webp","istock-2226618325.webp","shinjo-long-2.webp"],
- hotels:["istock-2172505701.webp","shinjo-serving-2.webp","istock-2219298796.webp","shinjo-scoop-1.webp"],
- cafes:["shinjo-bread-1.webp","istock-1839957842.webp","shinjo-mini-1.webp","istock-1772714735.webp"],
- catering:["istock-1388916470.webp","shinjo-serving-1.webp","istock-2235046527.webp","shinjo-long-1.webp"],
- retail:["shinjo-lineup.webp"]
+ restaurants:["istock-479169402.webp","finetip-2.webp","istock-2226618325.webp","long-2.webp"],
+ hotels:["istock-2172505701.webp","serving-2.webp","istock-2219298796.webp","scoop-1.webp"],
+ cafes:["bread-1.webp","istock-1839957842.webp","mini-1.webp","istock-1772714735.webp"],
+ catering:["istock-1388916470.webp","serving-1.webp","istock-2235046527.webp","long-1.webp"],
+ retail:["lineup.webp"]
 };
 /* FOR BUSINESS sector photo: prev / next arrows on the photo (same as the PDP gallery) and one bar per photo below. */
 function bizGallery(id){
@@ -444,20 +444,82 @@ document.addEventListener("keydown",function(ev){
  if(!document.querySelector(".lightbox"))return;
  if(ev.key==="Escape")closeLightbox();else if(ev.key==="ArrowRight")lightboxShow(lightboxIndex+1);else if(ev.key==="ArrowLeft")lightboxShow(lightboxIndex-1);
 });
+/* FOR BUSINESS (2026-12-21, Brewen v6 brief): twelve sections in the brief's order —
+   hero + four numbers, five challenges, four points (We got you.) + other benefits, Tsubame-Sanjo,
+   QUALITY, SAFETY, EASY TO USE, case studies, voices, the five sectors, and two ways to order with
+   specifications, FAQ and the closing band. Copy lives in AUX_DATA.forBusiness ([English, Japanese]). */
+function LL(a){return L(a[0],a[1]);}
+/* English headings may carry | too: each part stays on one line (SP broke "Yet / elegant."). */
+function enPhrase(s){s=String(s);return s.indexOf("|")<0?s:s.split("|").map(function(t){var sp=/^\s/.test(t);return (sp?" ":"")+'<span class="nb">'+t.trim()+'</span>';}).join("");}
+function LH(a){return L(enPhrase(a[0]),phrase(a[1]));}
+/* Quote text without its outer marks; the large mark drawn by CSS takes their place (copy in v2-data.js is unchanged). */
+function unquote(s){s=String(s);var m=s.match(/^[“「"]([\s\S]*)[”」"]$/);return m?m[1]:s;}
+/* Business actions. Quote / samples open CONTACT with that inquiry type chosen; shop opens All Products. */
+function bizAction(kind,primary){
+ if(kind==="shop")return '<button type="button" class="'+(primary?"btn-fill":"btn-outline")+' has-arrow" data-go="shop">'+L("View All Products","全商品を見る")+'</button>';
+ var q=kind==="quote";
+ return '<button type="button" class="'+(primary?"btn-fill":"btn-outline")+' has-arrow" data-go="contact" data-inquiry="'+kind+'">'+(q?L("Request a Quote","見積もりを依頼する"):L("Request Samples","サンプルを請求する"))+'</button>';
+}
 function business(){
- return '<div class="detail-hero"><div class="detail-copy">'+
- '<h1 class="page-display">'+L("For spaces where<br>people gather.",phrase("飲食店や|宿泊施設にも<br>Leyeの|トングを。"))+'</h1>'+
- '<p class="body-lg">'+L("From professional kitchens to the table, AUX tools support the details of serving and sharing food.","厨房での調理からテーブルサービスまで、さまざまな業務で使える商品を揃えています。")+'</p>'+
- '<div class="btn-row cta-centre"><button type="button" class="btn-fill has-arrow" data-go="contact">'+L("Business Inquiries","法人・業務用のお問い合わせ")+'</button>'+'</div></div>'+
- photo("istock-2195526262.webp","")+'</div>'+
- '<section class="site-section compact">'+sectionHead("",L("Tools for kitchens, hospitality and retail.",phrase("飲食店・|宿泊施設・|小売店向け")),
- L("Explore kitchen tools and tableware for hospitality, events and retail.","レストランやホテル、カフェ、イベント、小売店などでの用途をご紹介します。"))+
+ var F=D.forBusiness,h=F.hero,c=F.challenges,pt=F.points,q=F.quality,s=F.safety,e=F.easy,cs=F.cases,v=F.voices,o=F.order,cl=F.close;
+ return '<div class="fb-page">'+
+ /* 1 — hero: full-width photo fading to white, title over the fade, lead, actions, four numbers */
+ '<div class="editorial-hero fb-hero">'+photo(h.photo,"")+'<div class="fb-hero-head">'+eyebrow(LL(h.eyebrow))+'<h1 class="page-display">'+LH(h.title)+'</h1></div></div>'+
+ '<section class="site-section fb-hero-intro"><p class="body-lg">'+LL(h.lead)+'</p>'+
+  '<div class="btn-row is-centred">'+bizAction("quote",true)+bizAction("samples")+'</div>'+
+  '<dl class="fb-numbers">'+h.numbers.map(function(n){return '<div><dt>'+L(n[0],n[2])+'</dt><dd>'+L(n[1],n[3])+'</dd></div>';}).join("")+'</dl></section>'+
+ /* 2 — five challenges: the heading stays beside the numbered list */
+ '<section class="site-section fb-challenges"><div class="fb-two">'+
+  '<div class="fb-two-head"><h2 class="display-medium">'+LH(c.title)+'</h2><p class="body-lg">'+LL(c.lead)+'</p></div>'+
+  '<ol class="fb-steps">'+c.items.map(function(x,i){return '<li><span class="fb-num">0'+(i+1)+'</span><div><h3>'+L(x[0],phrase(x[2]))+'</h3><p>'+L(x[1],x[3])+'</p></div></li>';}).join("")+'</ol></div></section>'+
+ /* 3 + 4 — four points (2 x 2) beside a serving photo; the other benefits as a ruled list under them */
+ '<section class="site-section fb-points">'+sectionHead(LL(pt.eyebrow),LL(pt.title),LL(pt.lead),true)+
+  '<div class="fb-points-body">'+photo(pt.photo,"","fb-points-photo")+'<div>'+
+  '<div class="fb-point-grid">'+pt.items.map(function(x){return '<article><p class="fb-point-label">'+L(x[0],x[3])+'</p><h3>'+L(x[1],phrase(x[4]))+'</h3><p>'+L(x[2],x[5])+'</p></article>';}).join("")+'</div>'+
+  '<div class="fb-more">'+eyebrow(LL(pt.moreLabel))+'<ul>'+pt.more.map(function(x){return '<li>'+LL(x)+'</li>';}).join("")+'</ul></div>'+
+ '</div></div></section>'+
+ /* 5 — Tsubame-Sanjo: copy left, a close photo of the tongs right */
+ chapter({id:"tsubame-sanjo",layout:"offset",photo:F.tsubame.photo,title:LH(F.tsubame.title),lead:LL(F.tsubame.body)})+
+ /* 6 — QUALITY: photo left, copy right, then the Aida quote set on its own */
+ '<section class="site-section fb-quality"><div class="fb-split">'+photo(q.photo,"")+
+  '<div class="fb-split-copy">'+eyebrow(LL(q.eyebrow))+'<h2 class="display-medium">'+LH(q.title)+'</h2><p class="body-md">'+LL(q.body)+'</p><p class="fb-small">'+LL(q.small)+'</p></div></div>'+
+  '<figure class="fb-pull"><blockquote>'+LH(q.quote)+'</blockquote><figcaption>— '+LL(q.by)+'</figcaption></figure></section>'+
+ /* 7 — SAFETY: copy left, the one-piece form right, four points in a row */
+ '<section class="site-section fb-safety"><div class="fb-split reverse">'+photo(s.photo,"")+
+  '<div class="fb-split-copy">'+eyebrow(LL(s.eyebrow))+'<h2 class="display-medium">'+LH(s.title)+'</h2><p class="body-md">'+LL(s.lead)+'</p></div></div>'+
+  '<div class="fb-cols fb-cols-4">'+s.items.map(function(x){return '<article><h3>'+L(x[0],x[2])+'</h3><p>'+L(x[1],x[3])+'</p></article>';}).join("")+'</div></section>'+
+ /* 8 — EASY TO USE: buffet photo with its caption left, copy right, three points in a row */
+ '<section class="site-section fb-easy"><div class="fb-split">'+
+  '<figure class="fb-figure">'+photo(e.photo,"")+'<figcaption>'+LL(e.small)+'</figcaption></figure>'+
+  '<div class="fb-split-copy">'+eyebrow(LL(e.eyebrow))+'<h2 class="display-medium">'+LH(e.title)+'</h2><p class="body-md">'+LL(e.body)+'</p></div></div>'+
+  '<div class="fb-cols fb-cols-3">'+e.items.map(function(x){return '<article><h3>'+L(x[0],x[2])+'</h3><p>'+L(x[1],x[3])+'</p></article>';}).join("")+'</div></section>'+
+ /* 9 — case studies: OMO7 Osaka large, three more as cards */
+ '<section class="site-section fb-cases">'+sectionHead(LL(cs.eyebrow),LH(cs.title),LL(cs.lead))+
+  '<article class="fb-case-main">'+photo(cs.main.photo,"")+'<div class="fb-case-copy">'+
+   '<h3>'+LL(cs.main.name)+'</h3><p class="fb-case-place">'+LL(cs.main.note)+'<br>'+LL(cs.main.place)+'</p>'+
+   '<figure class="fb-case-quote"><blockquote>'+unquote(LL(cs.main.quote))+'</blockquote><figcaption>— '+LL(cs.main.by)+'</figcaption></figure>'+
+   '<p class="body-md">'+LL(cs.main.body)+'</p></div></article>'+
+  '<div class="fb-case-grid">'+cs.more.map(function(x){return '<article>'+photo(x[0],"")+'<h3>'+L(x[1],x[3])+'</h3><p>'+L(x[2],x[4])+'</p></article>';}).join("")+'</div></section>'+
+ /* 10 — voices */
+ '<section class="site-section fb-voices">'+sectionHead(LL(v.eyebrow),LL(v.title),LL(v.lead),true)+
+  '<div class="fb-voice-grid">'+v.items.map(function(x){return '<figure><blockquote>'+L(x[0],x[2])+'</blockquote><figcaption>— '+L(x[1],x[3])+'</figcaption></figure>';}).join("")+'</div>'+
+  '<p class="fb-small fb-voices-note">'+LL(v.small)+'</p></section>'+
+ /* 11 — the five sectors */
+ '<section class="site-section compact fb-collection">'+sectionHead("",LH(F.collection.title),LL(F.collection.body))+
  '<div class="moment-jumps has-photos cols-5">'+D.businesses.map(function(b){return '<button type="button" data-anchor="'+b.id+'"><span class="jump-bg" aria-hidden="true"><span style="background-image:url('+img(b.photo)+')"></span></span><span class="jump-title">'+L(b.title,phrase(b.jp))+'</span><span class="jump-foot">'+arw("arw-down")+'</span></button>';}).join("")+'</div></section>'+
  D.businesses.map(function(b,i){return '<section class="site-section '+(i%2?"mist":"")+'" id="anchor-'+b.id+'"><div class="business-detail '+(i%2?"reverse":"")+'">'+bizGallery(b.id)+
  '<div><h2 class="display-medium">'+L(b.title,phrase(b.jp))+'</h2><p class="body-lg">'+L(b.body[0],b.body[1])+'</p>'+
  '<div class="business-related">'+eyebrow(L("Suggested tools","おすすめの道具"))+'<ul>'+b.products.map(function(id){var p=productBy(id);return '<li><button type="button" data-product="'+id+'">'+photo(p.image,"")+'<span>'+pname(p)+'</span>'+arw()+'</button></li>';}).join("")+'</ul></div>'+
  '<div class="btn-row cta-centre">'+boutline(L("Business & Wholesale Inquiries",phrase("法人・卸取引について|問い合わせる")),"contact")+'</div></div></div></section>';}).join("")+
- whyBand(L("Precision for every service.",phrase("業務でも|使いやすい|道具づくり")),L("Explore the design and metalworking behind every AUX tool.","AUXの商品づくりに生かしている設計や金属加工をご紹介します。"))+'</section>';
+ /* 12 — two ways to order, specifications and FAQ, closing band */
+ '<section class="site-section fb-order">'+sectionHead(LL(o.eyebrow),LH(o.title))+
+  '<div class="fb-ways">'+o.ways.map(function(w){return '<div class="fb-way"><h3>'+L(w[0],w[3])+'</h3><p>'+L(w[1],w[4])+'</p><div class="btn-row">'+bizAction(w[2],true)+'</div></div>';}).join("")+'</div>'+
+  '<div class="fb-facts"><div><h3 class="fb-sub">'+LL(o.specsLabel)+'</h3><ul class="fb-specs">'+o.specs.map(function(x){return '<li>'+LL(x)+'</li>';}).join("")+'</ul></div>'+
+  '<div><h3 class="fb-sub">'+LL(o.faqLabel)+'</h3><div class="faq-list">'+o.faq.map(function(x){return '<details><summary>'+L(x[0],x[2])+'</summary><p>'+L(x[1],x[3])+'</p></details>';}).join("")+'</div></div></div></section>'+
+ '<section class="site-section fb-close-section"><div class="fb-close"><div class="fb-close-copy"><h2 class="display-medium">'+LH(cl.title)+'</h2><p class="fb-tagline">'+LL(cl.small)+'</p>'+
+  '<div class="btn-row">'+bizAction("quote",true)+bizAction("samples")+'</div>'+
+  '<a class="fb-close-link" href="?page=shop" data-go="shop">'+L("View All Products","全商品を見る")+'</a></div>'+photo(cl.photo,"")+'</div></section>'+
+ '</div>';
 }
 function pdpGallery(p){
  var ph=p.photos,shots=ph.scenes.concat([ph.single,ph.form],ph.uses);
@@ -565,30 +627,30 @@ function pdp(){
 }
 function why(){
  var factors=[
- ["shinjo-serving-2.webp","The point of contact","食材に触れる先端","Different tips for different foods and movements.","食材の大きさや形に合わせて先端を設計しています。"],
- ["katou-fry-use1.webp","One form, one job","1つの形に1つの役割","Openings that drain oil. Tips shaped for the food they hold.","揚げ物の油を切る穴など、使い方に合わせた工夫があります。"],
- ["shinjo-mini-1.webp","The right scale","食材や器に合うサイズ","A size and reach suited to the hand, the food and the dish.","手や器の大きさ、取り分ける距離に合わせてサイズを選べます。"]
+ ["serving-2.webp","The point of contact","食材に触れる先端","Different tips for different foods and movements.","食材の大きさや形に合わせて先端を設計しています。"],
+ ["fry-use1.webp","One form, one job","1つの形に1つの役割","Openings that drain oil. Tips shaped for the food they hold.","揚げ物の油を切る穴など、使い方に合わせた工夫があります。"],
+ ["mini-1.webp","The right scale","食材や器に合うサイズ","A size and reach suited to the hand, the food and the dish.","手や器の大きさ、取り分ける距離に合わせてサイズを選べます。"]
  ];
  var uses=[
- ["katou-finetip-contact.webp","Contact & precision","先端の精度","Tip shapes designed to grip delicate foods with control.","食材を扱いやすいよう先端の形を調整しています。"],
- ["katou-fingertip-contact.webp","Grip and response","握り心地と操作性","A light spring and comfortable grip for controlled handling.","手になじむ形状と、軽い力で開閉できるバネを採用しています。"],
- ["shinjo-garnish-1.webp","Scale & proportion","サイズとバランス","Sized for the food and the hand that holds it.","手に持ちやすく、食材を扱いやすいサイズやバランスを考えています。"]
+ ["finetip-contact.webp","Contact & precision","先端の精度","Tip shapes designed to grip delicate foods with control.","食材を扱いやすいよう先端の形を調整しています。"],
+ ["fingertip-contact.webp","Grip and response","握り心地と操作性","A light spring and comfortable grip for controlled handling.","手になじむ形状と、軽い力で開閉できるバネを採用しています。"],
+ ["garnish-1.webp","Scale & proportion","サイズとバランス","Sized for the food and the hand that holds it.","手に持ちやすく、食材を扱いやすいサイズやバランスを考えています。"]
  ];
  return '<div class="brand-page">'+
- editorialOpening("shinjo-basting-2.webp",L("The right tool makes<br>each movement feel natural.","使いやすさを<br>細部まで考える"),
+ editorialOpening("basting-2.webp",L("The right tool makes<br>each movement feel natural.","使いやすさを<br>細部まで考える"),
   L("You shouldn't have to think about the tongs. A closely considered tool keeps the focus on the food and the people at the table.","Leyeのトングは、道具の扱いに気を取られず料理や会話を楽しめることを大切にしています。食材のつかみやすさや手に持ったときの感覚まで考えて設計しています。"))+
  '<section class="site-section">'+sectionHead("",L("Different forms for different tasks.","食材に合わせた先端とサイズ"),
   L("Each shape answers a different task. See how the details work in use.","食材の大きさや形、使い方に合わせて先端や長さを工夫しています。"))+
  '<div class="form-collage">'+factors.map(function(f){return '<figure>'+photo(f[0],"")+
  '<figcaption><h3>'+L(f[1],f[2])+'</h3><p>'+L(f[3],f[4])+'</p></figcaption></figure>';}).join("")+'</div></section>'+
- '<section class="site-section" id="anchor-engineering"><div class="spec-layout">'+photo("shinjo-finetip-2.webp","")+
+ '<section class="site-section" id="anchor-engineering"><div class="spec-layout">'+photo("finetip-2.webp","")+
  '<div class="spec-copy">'+eyebrow(L("DESIGN & ENGINEERING","設計と技術"))+'<h2 class="display-medium">'+L("Shape, feel and proportion.","先端、角度、握り心地。")+'</h2>'+
  '<p class="body-md">'+L("The tip, the angle, the length and the grip. Each shape has a reason you can feel in use.","先端の形や角度、長さ、握り心地まで、使いやすさを考えて設計しています。")+'</p>'+
  '<ul class="spec-list">'+uses.map(function(u){return '<li>'+photo(u[0],"")+'<div><h3>'+L(u[1],u[2])+'</h3><p>'+L(u[3],u[4])+'</p></div></li>';}).join("")+'</ul></div></div></section>'+
- chapter({id:"third",layout:"wide",photo:"shinjo-fingertip-2.webp",label:L("THE THIRD UTENSIL","第3の食卓道具"),title:L("Knife. Fork. Tongs.",phrase("ナイフ。|フォーク。|トング。")),
+ chapter({id:"third",layout:"wide",photo:"fingertip-2.webp",label:L("THE THIRD UTENSIL","第3の食卓道具"),title:L("Knife. Fork. Tongs.",phrase("ナイフ。|フォーク。|トング。")),
   body:L("Fingertip Tongs belong at the table, alongside the knife and fork—not only in the kitchen. Pick a small bite, share a dish, and let the tool rest quietly on the table.","ゆびさきトングは調理中だけでなく、ナイフやフォークと一緒に食卓でも使えます。小さな食材をつまんだり、料理を取り分けたり。使わないときもテーブルに置いておけます。"),
   cta:'<button type="button" class="btn-fill has-arrow" data-go="pdp" data-set-product="fingertip">'+L("Discover Fingertip Tongs","ゆびさきトングを見る")+'</button>'})+
- chapter({id:"tsubame",layout:"offset",reverse:true,photo:"katou-craft-lineup.webp",label:L("TSUBAME-SANJO","燕三条"),title:L("The expertise behind the form.",phrase("使いやすい形をつくる|金属加工")),
+ chapter({id:"tsubame",layout:"offset",reverse:true,photo:"craft-lineup.webp",label:L("TSUBAME-SANJO","燕三条"),title:L("The expertise behind the form.",phrase("使いやすい形をつくる|金属加工")),
   body:L("Each shape reflects careful cutting, forming and finishing.","金属を切る、曲げる、仕上げる。それぞれの工程を丁寧に重ねて商品をつくっています。")})+
  '<section class="site-section compact">'+sectionHead("",L("Find the right tool.","用途から商品を選ぶ"),
  L("Explore the tools behind the story.","調理・取り分け・食卓の用途から商品をご覧いただけます。"))+
@@ -635,9 +697,10 @@ function policy(kind){
 }
 function contact(){
  return '<section class="site-section"><div class="support-wrap">'+eyebrow("CONTACT")+'<h1 class="page-display">'+L("How can we help?","お問い合わせ")+'</h1><p class="body-lg">'+L("Use the form below to get in touch about products, orders, or business purchasing.","商品やご注文、法人取引については以下のフォームからお問い合わせください。")+'</p>'+
+ '<div class="btn-row">'+bizAction("shop")+'</div>'+
  '<form class="contact-fields" id="demo-contact"><div class="field"><label>'+L("Name","お名前")+'</label><input type="text" required placeholder=""></div>'+
  '<div class="field"><label>'+L("Email address","メールアドレス")+'</label><input type="email" required></div>'+
- '<div class="field wide"><label>'+L("Inquiry type","お問い合わせ種別")+'</label><span class="select-wrap"><select><option>'+L("Product / order","商品・注文")+'</option><option>'+L("Business / wholesale","法人・卸取引")+'</option><option>'+L("Other","その他")+'</option></select></span></div>'+
+ '<div class="field wide"><label>'+L("Inquiry type","お問い合わせ種別")+'</label><span class="select-wrap"><select>'+[["order","Product / order","商品・注文"],["quote","Request a Quote","見積もり依頼"],["samples","Request Samples","サンプル請求"],["other","Other","その他"]].map(function(t){return '<option value="'+t[0]+'"'+(state.inquiry===t[0]?' selected':'')+'>'+L(t[1],t[2])+'</option>';}).join("")+'</select></span></div>'+
  '<div class="field wide"><label>'+L("Message","お問い合わせ内容")+'</label><textarea required></textarea></div>'+
  '<div class="field wide consent"><label><input type="checkbox" required><span>'+L('I agree to the <button type="button" class="consent-link" data-go="privacy">Privacy Policy</button>.','<button type="button" class="consent-link" data-go="privacy">プライバシーポリシー</button>に同意します。')+'</span></label></div>'+
  '<div class="field wide submit"><button class="btn-fill" type="submit">'+L("Send Message","送信")+'</button></div></form>'+
@@ -964,7 +1027,7 @@ document.addEventListener("click",function(ev){
  var prod=ev.target.closest("[data-product]");
  if(prod){navigate("pdp",prod.dataset.product);return;}
  var go=ev.target.closest("[data-go]");
- if(go){navigate(go.dataset.go,go.dataset.setProduct||null,go.dataset.anchor||null);return;}
+ if(go){if(go.tagName==="A")ev.preventDefault();state.inquiry=go.dataset.inquiry||null;navigate(go.dataset.go,go.dataset.setProduct||null,go.dataset.anchor||null);return;}
  var anchor=ev.target.closest("[data-anchor]");
  if(anchor){var el=document.getElementById("anchor-"+anchor.dataset.anchor);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
  var demo=ev.target.closest("[data-demo]");
