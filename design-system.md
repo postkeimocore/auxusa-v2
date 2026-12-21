@@ -437,3 +437,13 @@ No change on hover: the logo, the item already selected (current nav item, activ
 
 Changed to meet the rules: filter chips invert (they only darkened the border); PDP comparison cards underline the name; FAQ and accordion questions, footer links and the language switch underline; contact fields darken the border; search / account / cart, the menu and close icons and the Privacy Policy link turn muted; dropdown items use the 2px line; hero bars and gallery dots turn ink.
 
+
+## Filter and sort: only the grid changes (2026-12-22, user review)
+
+Choosing a filter chip or a sort order on SHOP, COOK / SERVE / TABLE and Leye TONGS / TOOLS no longer re-renders the page (the whole page used to redraw and replay its reveal). Only the product grid changes:
+
+- The chips swap their selected state at once; the header, toolbar and everything around the grid stay as they are, and focus stays on the chip or the select.
+- The grid fades out (160ms, linear), takes the new cards and fades back in (480ms, `cubic-bezier(.22,.61,.36,1)`, the menu's ease-out). No rise, no per-card stagger. A second choice mid-fade carries on from the current opacity.
+- Reduced motion: the cards change with no fade.
+
+**Shopify:** build the collection page the same way. Filters and sort live in the collection URL (`filter.…`, `sort_by`); on a change, fetch that URL with `section_id` (Section Rendering API), replace only the product grid's contents, update the address bar so a reload keeps the choice, and run the same fade (160ms out, 480ms in, off under reduced motion). The rest of the page is not reloaded.
