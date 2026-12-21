@@ -301,6 +301,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .business-related button{display:grid;grid-template-columns:88px minmax(0,1fr) 24px;gap:16px;align-items:center;width:100%;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);font-size:16px;line-height:24px;letter-spacing:var(--tracking-body)}
 #site-app .business-related .photo{width:88px;height:88px;min-height:0;background:var(--surface)}
 .business-related b{font-weight:300;color:var(--muted)}
+/* Suggested tools rows (2026-12-22, user request): same hover as the product cards elsewhere: the photo closes up
+   (1.08 over 1.6s) and the product name is underlined; the arrow wipes as on every button. No lift: the rows sit in
+   a ruled list (same as the comparison cards). */
+.business-related .photo img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.business-related .name{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .15s}
+@media(hover:hover){
+ .business-related button:hover .photo img{transform:scale(1.08)}
+ .business-related button:hover .name{text-decoration-color:currentColor}
+}
+.business-related button:focus-visible .photo img{transform:scale(1.08)}
+.business-related button:focus-visible .name{text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){.business-related .photo img{transform:none!important}}
 .business-detail{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-7);align-items:center}
 .business-detail.reverse{grid-template-columns:1.1fr .9fr}
 .business-detail.reverse>.biz-gallery{order:2}
@@ -319,8 +331,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .faq-list details p{font-size:12px;line-height:16px;color:var(--muted);max-width:704px}
 .policy-table{margin-top:32px;border-top:1px solid var(--line)}
 .policy-row{display:grid;grid-template-columns:224px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.policy-row dt{font-size:12px;font-weight:500}
-.policy-row dd{font-size:12px;line-height:16px;color:var(--muted);margin:0}
+.policy-row dt{font-size:var(--fs-body);line-height:var(--lh-body);font-weight:500}
+.policy-row dd{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--muted);margin:0}
 .contact-fields{max-width:648px;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.wide{grid-column:1/-1}
@@ -940,7 +952,9 @@ html.site-only #site-app{width:100%;min-height:100vh}
 .compare-head .section-head .body-md{max-width:none}  /* one line on desktop (the 720px cap left "and moment." alone) */
 .compare-count{min-width:72px;margin-right:8px;font-size:12px;line-height:16px;letter-spacing:var(--tracking-index);color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
 .compare-step{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--muted);background:var(--white);color:var(--ink)}
-.compare-step:hover{border-color:var(--ink)}
+.compare-step{transition:background .15s,color .15s,border-color .15s}
+/* Boxed controls invert on hover like .btn-outline (2026-12-22, user request) */
+.compare-step:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .compare-step:disabled{border-color:var(--line);color:var(--line);cursor:default}
 .compare-step.prev .arw{transform:scaleX(-1)}
 .pdp-comparison.compare-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 4.5);grid-template-columns:none;gap:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -969,8 +983,8 @@ html.site-only #site-app{width:100%;min-height:100vh}
 .review-overview .review-stars{margin-top:8px}
 #site-app .review-count{margin:16px 0 0;color:var(--muted)}
 .review-list{border-top:1px solid var(--line)}
-.review-item{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
-.review-meta{display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:16px;letter-spacing:var(--tracking-ui);color:var(--muted)}
+.review-item{display:grid;grid-template-columns:192px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+.review-meta{display:flex;flex-direction:column;gap:8px;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 #site-app .review-item h3{font-family:var(--font);font-weight:500;font-size:var(--fs-card-title);line-height:var(--lh-card-title);margin:0 0 8px;color:var(--ink)}
 #site-app .review-item p{margin:0;color:var(--muted)}
 @media(max-width:880px){
@@ -1095,9 +1109,9 @@ html.site-only #site-app{width:100%;min-height:100vh}
 .purchase-assurance button:hover b{text-decoration:underline;text-underline-offset:4px}
 /* Accordion content: smaller than its 12px uppercase label would read as body copy, so it uses
    the 12px meta size with a 24px line (intentional exception to the 16px body minimum). */
-#site-app .accordion details p{font-size:12px;line-height:24px;color:var(--muted);margin:16px 0 0}
+#site-app .accordion details p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--muted);margin:16px 0 0}
 /* Specifications: label / value rows in the same 12px / 24px accordion size. */
-#site-app .pdp-specs{display:grid;grid-template-columns:max-content 1fr;column-gap:24px;margin:16px 0 0;font-size:12px;line-height:24px}
+#site-app .pdp-specs{display:grid;grid-template-columns:max-content 1fr;column-gap:24px;margin:16px 0 0;font-size:var(--fs-body);line-height:var(--lh-body)}
 #site-app .pdp-specs dt{color:var(--muted)}
 #site-app .pdp-specs dd{margin:0;color:var(--ink)}
 #site-app .accordion .pdp-specs+p{margin-top:8px}
@@ -1106,7 +1120,8 @@ html.site-only #site-app{width:100%;min-height:100vh}
 /* Quantity: one framed control (− 1 +) instead of separate boxed buttons. */
 .qty-row{gap:16px}
 .qty-control{display:inline-flex;align-items:center;border:1px solid var(--muted)}
-.qty-row .qty-control button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font-size:16px;line-height:24px}
+.qty-row .qty-control button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font-size:16px;line-height:24px;transition:background .15s,color .15s}
+.qty-row .qty-control button:not(:disabled):hover{background:var(--ink);color:var(--white)}
 .qty-row .qty-control span{min-width:32px;text-align:center;font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}
 
 /* Gallery: photo frame 4:3; arrows centred on the photo, thin harpoon arrows drawn in white with
@@ -1496,7 +1511,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .fb-numbers>div{padding:32px 16px;border-left:1px solid var(--line)}
 .fb-numbers>div:first-child{border-left:0}
 #site-app .fb-numbers dt{font-family:var(--font-editorial);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tracking-heading);font-variant-numeric:lining-nums;color:var(--ink)}
-.fb-numbers dd{margin:8px 0 0;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-ui);color:var(--muted)}
+.fb-numbers dd{margin:8px 0 0;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 /* 2 — challenges */
 .fb-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}
 .fb-two-head{position:sticky;top:112px}
@@ -1517,7 +1532,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .fb-more{margin-top:32px}
 .fb-more .section-label{margin-bottom:16px}
 .fb-more ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.fb-more li{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-meta);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--ink)}
+.fb-more li{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--ink)}
 /* 6 / 7 / 8 — photo + copy splits */
 .fb-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:center}
 .fb-split.reverse{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
@@ -1528,7 +1543,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .fb-small{margin:24px 0 0;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-body);color:var(--muted)}
 .fb-pull{margin:96px auto 0;max-width:800px;text-align:center}
 #site-app .fb-pull blockquote{margin:0;font-family:var(--font-editorial);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tracking-heading);color:var(--ink)}
-.fb-pull figcaption{margin-top:24px;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-ui);color:var(--muted)}
+.fb-pull figcaption{margin-top:24px;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 .fb-cols{display:grid;column-gap:32px;margin-top:64px}
 .fb-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fb-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1537,7 +1552,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .fb-cols p{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--muted)}
 .fb-figure{margin:0}
 .fb-figure .photo{aspect-ratio:1024/363}
-.fb-figure figcaption{margin-top:16px;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-body);color:var(--muted)}
+.fb-figure figcaption{margin-top:16px;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 /* 9 — case studies */
 .fb-case-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:start}
 .fb-case-main>.photo{aspect-ratio:16/9}
@@ -1547,7 +1562,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 /* Cardo “ at 64px: the glyph is 16px tall; line-height 48px puts its top on the box top, so the 16px box holds it exactly */
 .fb-case-quote::before{content:"\201C";display:block;height:16px;margin-bottom:16px;font-family:var(--font-editorial);font-size:var(--fs-statement);line-height:48px;color:var(--ink)}
 #site-app .fb-case-quote blockquote{margin:0;font-family:var(--font-editorial);font-size:var(--fs-group-title);line-height:var(--lh-lead);letter-spacing:var(--tracking-heading);color:var(--ink)}
-.fb-case-quote figcaption{margin-top:16px;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-ui);color:var(--muted)}
+.fb-case-quote figcaption{margin-top:16px;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 .fb-case-copy .body-md{margin:32px 0 0}
 .fb-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:80px}
 .fb-case-grid .photo{aspect-ratio:3/2}
@@ -1557,7 +1572,7 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
 .fb-voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;max-width:1120px;margin:0 auto}
 .fb-voice-grid figure{margin:0;padding:40px 0;border-top:1px solid var(--line)}
 #site-app .fb-voice-grid blockquote{margin:0;font-family:var(--font-editorial);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--tracking-heading);color:var(--ink)}
-.fb-voice-grid figcaption{margin-top:16px;font-size:var(--fs-meta);line-height:var(--lh-meta);letter-spacing:var(--tracking-ui);color:var(--muted)}
+.fb-voice-grid figcaption{margin-top:16px;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tracking-body);color:var(--muted)}
 .fb-small.fb-voices-note{margin:32px auto 0;text-align:center}
 /* 12 — ways to order, specifications + FAQ, closing band */
 .fb-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -1616,4 +1631,5 @@ html.lightbox-lock,html.lightbox-lock body{overflow:hidden}
  .fb-close{padding:24px}
  .fb-case-quote{padding:24px}
  .fb-close .btn-row{flex-direction:column;align-items:stretch}
+ .fb-close-link{display:block;width:fit-content;margin:24px auto 0}  /* centred under the full-width buttons (2026-12-22, user request) */
 }

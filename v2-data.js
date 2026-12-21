@@ -246,10 +246,10 @@ window.AUX_DATA.forBusiness = {
   title:["Less effort.| Yet elegant.","取り分ける、|その手元まで|美しく。"],
   lead:["One-piece serving tongs, forged seamless in Tsubame-Sanjo, Japan's home of fine stainless craft. Chosen by Hoshino Resorts and a Michelin-starred kitchen in Paris, they raise the guest experience, hygiene and back-of-house efficiency — with a single tool.",
         "ステンレス工芸の街・燕三条で、継ぎ目のない一体成型として鍛えられたサービストング。星野リゾートをはじめ、パリのミシュラン一つ星店でも採用されたこの道具が、ゲスト体験・衛生管理・バックヤード効率を、たった一本で引き上げます。"],
-  numbers:[["3.4M+","sold in Japan","340万本以上","日本での累計販売本数"],
-           ["~500","hotels & restaurants in Japan","約500店","国内ホテル・レストランに導入"],
+  numbers:[["3.4M+","sold in Japan","340万本以上","日本での|累計販売本数"],
+           ["~500","hotels & restaurants in Japan","約500店","国内ホテル・|レストランに導入"],
            ["Tsubame-Sanjo","made in Niigata, Japan","燕三条製","新潟・燕三条"],
-           ["10 yrs","in commercial dishwashers","10年","業務用食洗機に耐える"]]
+           ["10 yrs","in commercial dishwashers","10年","業務用|食洗機に耐える"]]
  },
  challenges:{
   title:["No one comes to a buffet to use tongs.","トングを使いに、|ビュッフェへ|来る人はいない。"],
