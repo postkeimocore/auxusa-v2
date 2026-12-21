@@ -320,7 +320,7 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 - Jump-box arrows and numerals stay white.
 - FOR BUSINESS sectors: the copy column is as wide as its text (592px max, 45% on narrower screens) and the photo takes the rest, so copy and photo are 56px apart whichever side the photo is on; photos keep to the page edges.
 - Contact: the form spans the support content width (same as the policy tables). A required privacy-policy checkbox (16px, ink) sits above SEND MESSAGE; `Privacy Policy` links to the policy page.
-- Product items (product cards, FOR BUSINESS suggested-tool rows) have no hover underline.
+- Product items: see **Hover rules** (2026-12-22): large cards that lift have no underline; small rows that stay in place underline the name.
 - Arrow hover: every clickable element with an arrow (buttons with arrows, line links, cards, jump boxes, gallery and comparison arrows, PDP shipping rows) wipes its arrow out and back in, in the arrow's own direction: right arrows left → right, down arrows top → bottom, mirrored previous arrows right → left (0.8s, once per hover; also on keyboard focus; off under reduced motion).
 - WHY AUX › THE THIRD UTENSIL heading reads `Knife. Fork. Tongs.` on one line.
 - WHY AUX band (HOME, COOK / SERVE / TABLE, PDP): the four scattered photos fade in from the bottom of the viewport and out towards the top while scrolling, the same as HOME `Different forms`. Hovering the band closes up its background photo slowly (108%, 1.6s; off under reduced motion).
@@ -414,7 +414,26 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 ## Reading size and hover (2026-12-22, user review)
 
 - **Nothing meant to be read is set at 12px.** 12px is kept for short labels only: eyebrows and section labels, the global nav and footer links, filter / sort labels and chips, counters (`01 / 03`, `1–4 / 13`), scale marks, spec labels in the comparison cards, the quantity and shipping labels on the PDP, and the copyright line. Captions, attributions, notes, list items, policy text, PDP specs and care notes, review names and the FOR BUSINESS numbers labels move up one step to 16 / 24 (the next 4px step that is a body size), in `--muted` where they are secondary. Changed: `.fb-more li`, `.fb-pull`, `.fb-case-quote`, `.fb-voice-grid` and `.fb-figure` captions, `.fb-numbers dd`, `.policy-row dt / dd`, `.accordion details p`, `.pdp-specs`, `.review-meta`. The review name column widens from 160 to 192px so "オレゴン州ポートランド" stays on one line. The Japanese numbers labels break at word boundaries (`|` in the data) so a single character never sits alone on a phone.
-- **Suggested tools rows** (FOR BUSINESS sectors) hover like the product cards: the photo closes up (1.08 over 1.6s) and the product name is underlined, with the arrow wipe every button has. No lift, as the rows sit in a ruled list. Keyboard focus shows the same.
-- **Boxed controls invert on hover like `.btn-outline`:** the comparison prev / next boxes and the quantity − / + cells fill with ink and turn the glyph white. Filter chips keep the darker border on hover, because an ink fill is their selected state.
+- Hover: see **Hover rules** below.
 - **FOR BUSINESS closing panel on phones (≤552px):** View All Products is centred under the full-width buttons; on tablets and desktop it stays at the left edge with the buttons.
+
+## Hover rules (2026-12-22, user review)
+
+Every clickable element answers hover in exactly one of these ways, chosen by what it is. A new component takes a row from this table instead of inventing its own effect. On top of its row, every element that carries an arrow wipes it (see *Arrow hover*). Keyboard focus shows the same as hover where the row moves or zooms; reduced motion turns movement off. The rules are also listed in `v2.css` (search `HOVER RULES`).
+
+| # | What it is | On hover | Where |
+|---|---|---|---|
+| 1 | Boxed buttons and controls (a box with a border or a fill) | **Invert**: outline → ink fill and white text; ink fill → white. A box already selected (ink) turns white | `.btn-fill`, `.btn-outline`, FOR BUSINESS in the header, filter chips (SHOP / COOK / SERVE / TABLE), comparison prev / next, quantity − / + |
+| 2 | Form fields | Border darkens to ink. Fields do not invert: they hold what the visitor types or picks | Contact fields and selects, the sort select |
+| 3 | Large photo cards that open a product or page | **Card lifts 8px** and the photo closes up (108%, 1.6s). No underline: the moving card already shows it can be clicked | Product cards (grids, strips, MOMENTS, featured pairs), HOME category cards, HOME moments |
+| 4 | Small cards and rows that stay in place | Photo closes up (108%) and **the name is underlined** | FOR BUSINESS suggested tools rows; PDP comparison cards (name only: their picture is a size scale, so it is not enlarged) |
+| 5 | Photo tiles with text on the photo | Photo closes up and the scrim darkens (40 → 56%) | MOMENTS / FOR BUSINESS jump boxes, WHY AUX band |
+| 6 | Plain text items | Underlined (1px, offset 4px) | Footer links, FAQ and PDP accordion questions (the label, not the + / −), anchor pills, PDP shipping / returns rows |
+| 7 | Items already underlined, and icon-only buttons | Turn `--muted` | Privacy Policy link, View All Products text link, search / account / cart, menu and close icons |
+| 8 | Header text items | 2px ink line | Global nav (at the header's lower edge), dropdown items, language switch |
+| 9 | Image switchers | Dots and bars turn ink; gallery thumbnails go from 40% to 72% | Hero bars, gallery dots, PDP thumbnails |
+
+No change on hover: the logo, the item already selected (current nav item, active dot or bar), disabled controls.
+
+Changed to meet the rules: filter chips invert (they only darkened the border); PDP comparison cards underline the name; FAQ and accordion questions, footer links and the language switch underline; contact fields darken the border; search / account / cart, the menu and close icons and the Privacy Policy link turn muted; dropdown items use the 2px line; hero bars and gallery dots turn ink.
 
