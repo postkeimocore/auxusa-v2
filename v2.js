@@ -744,6 +744,25 @@ function updateCompare(){
  if(prev)prev.disabled=t.scrollLeft<=1;
  if(next)next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-1;
 }
+/* Filter / sort (SHOP, COOK / SERVE / TABLE, tongs / tools): only the product grid changes. The page is not
+   re-rendered: the chips swap their selected state, the grid fades out (160ms), takes the new cards and fades
+   back in (480ms, the menu's ease-out). Focus stays on the chip or select. No motion under reduced motion.
+   Shopify: the same in the theme, by fetching the collection section (Section Rendering API) and replacing
+   only the grid. */
+var LIST_OUT=160,LIST_IN=480;
+function updateListing(){
+ var grid=document.querySelector("#site-app .product-grid");
+ document.querySelectorAll("#site-app [data-list-filter]").forEach(function(c){var on=c.dataset.listFilter===(state.filter||"all");c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});
+ if(!grid){render();return;}
+ var tmp=document.createElement("div");tmp.innerHTML=content();
+ var next=tmp.querySelector(".product-grid");if(!next){render();return;}
+ var from=getComputedStyle(grid).opacity;  /* a second click mid-fade carries on from where the grid is */
+ if(grid._fade){grid._fade.cancel();grid._fade=null;}
+ var swap=function(){grid.innerHTML=next.innerHTML;if(!stillMotion()){grid._fade=grid.animate([{opacity:0},{opacity:1}],{duration:LIST_IN,easing:SLIDE_EASE});grid._fade.onfinish=function(){grid._fade=null;};}};
+ if(stillMotion()){swap();return;}
+ grid._fade=grid.animate([{opacity:from},{opacity:0}],{duration:LIST_OUT,easing:"linear",fill:"forwards"});
+ grid._fade.onfinish=function(){var a=grid._fade;swap();if(a)a.cancel();};
+}
 /* Soft reveal for every part of the page, on page load and on scroll: each part fades in (1.2s) and
    rises 24px (1.6s, eased out) the first time it enters the viewport; parts entering together follow
    one another 80ms apart. Parts are found automatically: photos, clickable cards, buttons and form
@@ -1014,7 +1033,7 @@ document.addEventListener("click",function(ev){
  var step=ev.target.closest("[data-compare-step]");
  if(step){var t=document.getElementById("compare-track");if(t&&t.firstElementChild){var cw=t.firstElementChild.getBoundingClientRect().width;t.scrollBy({left:Number(step.dataset.compareStep)*cw*Math.max(1,Math.floor(t.clientWidth/cw+.01)),behavior:"smooth"});}return;}
  var chip=ev.target.closest("[data-list-filter]");
- if(chip){state.filter=chip.dataset.listFilter;render();return;}
+ if(chip){if(state.filter!==chip.dataset.listFilter){state.filter=chip.dataset.listFilter;updateListing();}return;}
  var chosenHero=ev.target.closest("[data-hero-index]");
  if(chosenHero){showHero(Number(chosenHero.dataset.heroIndex)||0);return;}
  var galleryIndex=ev.target.closest("[data-gallery-index]");
@@ -1032,7 +1051,7 @@ document.addEventListener("click",function(ev){
  var demo=ev.target.closest("[data-demo]");
  if(demo){if(demo.dataset.demo==="nav"){setMenu(!menuOpen());return;}toast(L("Layout preview only. This interaction is not connected to a live store.","レイアウト確認用です。実際のEC機能には接続していません。"));}
 });
-document.addEventListener("change",function(ev){if(ev.target.matches("[data-list-sort]")){state.sort=ev.target.value;render();var el=document.getElementById("list-sort");if(el)el.focus();}});
+document.addEventListener("change",function(ev){if(ev.target.matches("[data-list-sort]")){state.sort=ev.target.value;updateListing();}});
 document.addEventListener("submit",function(ev){if(ev.target.id==="demo-contact"){ev.preventDefault();toast(L("Preview only. No message has been sent.","説明用フォームです。送信されていません。"));}});
 document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[role=link][data-product],article[data-go],.kinto-main")){ev.preventDefault();ev.target.click();}});
 window.addEventListener("popstate",function(){var qp=new URLSearchParams(location.search);state.page=ABOUT_SECTIONS[qp.get("page")]?"why":(qp.get("page")||"home");state.whyAnchor=ABOUT_SECTIONS[qp.get("page")]||(state.page==="why"&&ABOUT_SECTIONS[qp.get("section")]?qp.get("section"):null);state.lang=qp.get("lang")==="ja"?"ja":"en";state.product=qp.get("product")||"fingertip";render();});
