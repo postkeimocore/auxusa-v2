@@ -305,7 +305,7 @@ function collection(id){
  '<div class="collection-value-grid">'+values.map(function(v,i){return '<article>'+photo(v[0],"Physical use / working example")+
  '<h3>'+L(v[1],v[2])+'</h3><p>'+L(v[3],v[4])+'</p></article>';}).join("")+'</div></section>'+
  '<section class="site-section compact mist">'+sectionHead("",L({cook:"Cooking Essentials",serve:"Serving Essentials",table:"Table Essentials"}[id],"代表的な商品"))+
- '<div class="featured-pair">'+featuredIds.map(function(x){var p=productBy(x);return card(p,p.thumbScene,p.photos.single);}).join("")+'</div></section>'+
+ '<div class="featured-pair">'+featuredIds.map(function(x){var p=productBy(x);return card(p,p.thumbScene,p.photos.single.replace(/\.webp$/,"-close.webp"));}).join("")+'</div></section>'+
  '<section class="site-section compact" id="anchor-products">'+listingToolbar(matches,"family")+productGrid(filterList(matches,"family"))+'</section>'+
  (id==="table"?'<section class="site-section mist"><div class="split">'+photo("fingertip-2.webp","Fingertip at table / THE THIRD UTENSIL")+
  '<div>'+eyebrow(L("KNIFE. FORK. TONGS.","ナイフ。フォーク。トング。"))+'<h2 class="display-medium">'+L("A new tool for the table.","食卓に、新しい道具を。")+'</h2><p class="body-md">'+L("Set the Fingertip Tongs beside your knife and fork.","ナイフやフォークの隣に、ゆびさきトングという新しい選択肢を。")+'</p>'+
@@ -522,7 +522,8 @@ function business(){
  '</div>';
 }
 function pdpGallery(p){
- var ph=p.photos,shots=ph.scenes.concat([ph.single,ph.form],ph.uses);
+ /* Single and white cut-out are shown as closer 3:2 crops (product fills about 3/4 of the frame) so small tools don't sit tiny in the frame. */
+ var ph=p.photos,closer=function(f){return f.replace(/\.webp$/,"-close.webp");},shots=ph.scenes.concat([closer(ph.single),closer(ph.form)],ph.uses);
  state.galleryIndex=Math.max(0,Math.min(shots.length-1,state.galleryIndex||0));
  var idx=state.galleryIndex;
  return '<div class="kinto-gallery" aria-label="'+L("Product photos","商品写真")+'">'+
