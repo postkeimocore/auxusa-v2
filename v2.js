@@ -514,7 +514,7 @@ function business(){
  '<section class="site-section fb-order">'+sectionHead(LL(o.eyebrow),LH(o.title))+
   '<div class="fb-ways">'+o.ways.map(function(w){return '<div class="fb-way"><h3>'+L(w[0],w[3])+'</h3><p>'+L(w[1],w[4])+'</p><div class="btn-row">'+bizAction(w[2],true)+'</div></div>';}).join("")+'</div>'+
   '<div class="fb-facts"><div><h3 class="fb-sub">'+LL(o.specsLabel)+'</h3><ul class="fb-specs">'+o.specs.map(function(x){return '<li>'+LL(x)+'</li>';}).join("")+'</ul></div>'+
-  '<div><h3 class="fb-sub">'+LL(o.faqLabel)+'</h3><div class="faq-list">'+o.faq.map(function(x){return '<details><summary>'+L(x[0],x[2])+'</summary><p>'+L(x[1],x[3])+'</p></details>';}).join("")+'</div></div></div></section>'+
+  '<div><h3 class="fb-sub">'+LL(o.faqLabel)+'</h3><div class="faq-list">'+o.faq.map(function(x){return '<details><summary><span>'+L(x[0],x[2])+'</span></summary><p>'+L(x[1],x[3])+'</p></details>';}).join("")+'</div></div></div></section>'+
  '<section class="site-section fb-close-section"><div class="fb-close"><div class="fb-close-copy"><h2 class="display-medium">'+LH(cl.title)+'</h2><p class="fb-tagline">'+LL(cl.small)+'</p>'+
   '<div class="btn-row">'+bizAction("quote",true)+bizAction("samples")+'</div>'+
   '<a class="fb-close-link" href="?page=shop" data-go="shop">'+L("View All Products","全商品を見る")+'</a></div>'+photo(cl.photo,"")+'</div></section>'+
@@ -580,8 +580,8 @@ function pdp(){
  '<button type="button" data-go="shipping"><b>'+L("SHIPPING","配送")+'</b>'+arw("arw-short")+'</button>'+
  '<button type="button" data-go="returns"><b>'+L("RETURNS","返品")+'</b>'+arw("arw-short")+'</button>'+
  '<button type="button" data-go="faq"><b>'+L("DUTIES AND TAXES","関税・税金")+'</b>'+arw("arw-short")+'</button></div>'+
-  '<div class="accordion"><details open><summary>'+L("Specifications","仕様")+'</summary>'+pdpSpecs(P.specs)+'</details>'+
- '<details open><summary>'+L("Use & Care","お手入れ・使用上の注意")+'</summary><p>'+P.care.map(function(c){return L(c[0],c[1]);}).join(state.lang==="ja"?"":" ")+'</p></details></div>'+
+  '<div class="accordion"><details open><summary><span>'+L("Specifications","仕様")+'</span></summary>'+pdpSpecs(P.specs)+'</details>'+
+ '<details open><summary><span>'+L("Use & Care","お手入れ・使用上の注意")+'</span></summary><p>'+P.care.map(function(c){return L(c[0],c[1]);}).join(state.lang==="ja"?"":" ")+'</p></details></div>'+
  '<div class="btn-row cta-centre">'+boutline(L("For Business","法人・業務用はこちら"),"business")+'</div></div></div>'+
  '<section class="site-section">'+sectionHead("",L("Made for the movement.","この商品の使い方"),
   L("AUX is shaped to suit the food, the hand and the movement.",p.family==="tools"?"食材や手の動きに合わせて考えた形状。":"食材や動作に合わせて、つかみやすさを考えた形状。"))+
@@ -667,7 +667,7 @@ function faq(){
  ];
  return '<section class="site-section"><div class="support-wrap">'+eyebrow(L("SUPPORT","サポート"))+
  '<h1 class="page-display">'+L("FAQ","よくある質問")+'</h1><p class="body-lg">'+L("Answers to questions about AUX products, orders and care.","商品や配送、お手入れに関するよくあるご質問をまとめています。")+'</p>'+
- '<div class="faq-list">'+rows.map(function(x){return '<details><summary>'+L(x[0],x[1])+'</summary><p>'+L(x[2],x[3])+'</p></details>';}).join("")+'</div>'+
+ '<div class="faq-list">'+rows.map(function(x){return '<details><summary><span>'+L(x[0],x[1])+'</span></summary><p>'+L(x[2],x[3])+'</p></details>';}).join("")+'</div>'+
  '<div class="btn-row cta-centre">'+boutline(L("Contact Us","お問い合わせ"),"contact")+'</div></div></section>';
 }
 function policy(kind){
