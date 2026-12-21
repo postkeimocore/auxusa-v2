@@ -454,9 +454,8 @@ function enPhrase(s){s=String(s);return s.indexOf("|")<0?s:s.split("|").map(func
 function LH(a){return L(enPhrase(a[0]),phrase(a[1]));}
 /* Quote text without its outer marks; the large mark drawn by CSS takes their place (copy in v2-data.js is unchanged). */
 function unquote(s){s=String(s);var m=s.match(/^[“「"]([\s\S]*)[”」"]$/);return m?m[1]:s;}
-/* Business actions. Quote / samples open CONTACT with that inquiry type chosen; shop opens All Products. */
+/* Business actions. Quote / samples open CONTACT with that inquiry type chosen. */
 function bizAction(kind,primary){
- if(kind==="shop")return '<button type="button" class="'+(primary?"btn-fill":"btn-outline")+' has-arrow" data-go="shop">'+L("View All Products","全商品を見る")+'</button>';
  var q=kind==="quote";
  return '<button type="button" class="'+(primary?"btn-fill":"btn-outline")+' has-arrow" data-go="contact" data-inquiry="'+kind+'">'+(q?L("Request a Quote","見積もりを依頼する"):L("Request Samples","サンプルを請求する"))+'</button>';
 }
@@ -467,7 +466,7 @@ function business(){
  '<div class="editorial-hero fb-hero">'+photo(h.photo,"")+'<div class="fb-hero-head">'+eyebrow(LL(h.eyebrow))+'<h1 class="page-display">'+LH(h.title)+'</h1></div></div>'+
  '<section class="site-section fb-hero-intro"><p class="body-lg">'+LL(h.lead)+'</p>'+
   '<div class="btn-row is-centred">'+bizAction("quote",true)+bizAction("samples")+'</div>'+
-  '<dl class="fb-numbers">'+h.numbers.map(function(n){return '<div><dt>'+L(n[0],n[2])+'</dt><dd>'+L(n[1],n[3])+'</dd></div>';}).join("")+'</dl></section>'+
+  '<dl class="fb-numbers">'+h.numbers.map(function(n){return '<div><dt>'+L(n[0],n[2])+'</dt><dd>'+L(n[1],phrase(n[3]))+'</dd></div>';}).join("")+'</dl></section>'+
  /* 2 — five challenges: the heading stays beside the numbered list */
  '<section class="site-section fb-challenges"><div class="fb-two">'+
   '<div class="fb-two-head"><h2 class="display-medium">'+LH(c.title)+'</h2><p class="body-lg">'+LL(c.lead)+'</p></div>'+
@@ -509,7 +508,7 @@ function business(){
  '<div class="moment-jumps has-photos cols-5">'+D.businesses.map(function(b){return '<button type="button" data-anchor="'+b.id+'"><span class="jump-bg" aria-hidden="true"><span style="background-image:url('+img(b.photo)+')"></span></span><span class="jump-title">'+L(b.title,phrase(b.jp))+'</span><span class="jump-foot">'+arw("arw-down")+'</span></button>';}).join("")+'</div></section>'+
  D.businesses.map(function(b,i){return '<section class="site-section '+(i%2?"mist":"")+'" id="anchor-'+b.id+'"><div class="business-detail '+(i%2?"reverse":"")+'">'+bizGallery(b.id)+
  '<div><h2 class="display-medium">'+L(b.title,phrase(b.jp))+'</h2><p class="body-lg">'+L(b.body[0],b.body[1])+'</p>'+
- '<div class="business-related">'+eyebrow(L("Suggested tools","おすすめの道具"))+'<ul>'+b.products.map(function(id){var p=productBy(id);return '<li><button type="button" data-product="'+id+'">'+photo(p.image,"")+'<span>'+pname(p)+'</span>'+arw()+'</button></li>';}).join("")+'</ul></div>'+
+ '<div class="business-related">'+eyebrow(L("Suggested tools","おすすめの道具"))+'<ul>'+b.products.map(function(id){var p=productBy(id);return '<li><button type="button" data-product="'+id+'">'+photo(p.image,"")+'<span class="name">'+pname(p)+'</span>'+arw()+'</button></li>';}).join("")+'</ul></div>'+
  '<div class="btn-row cta-centre">'+boutline(L("Business & Wholesale Inquiries",phrase("法人・卸取引について|問い合わせる")),"contact")+'</div></div></div></section>';}).join("")+
  /* 12 — two ways to order, specifications and FAQ, closing band */
  '<section class="site-section fb-order">'+sectionHead(LL(o.eyebrow),LH(o.title))+
@@ -698,7 +697,6 @@ function policy(kind){
 }
 function contact(){
  return '<section class="site-section"><div class="support-wrap">'+eyebrow("CONTACT")+'<h1 class="page-display">'+L("How can we help?","お問い合わせ")+'</h1><p class="body-lg">'+L("Use the form below to get in touch about products, orders, or business purchasing.","商品やご注文、法人取引については以下のフォームからお問い合わせください。")+'</p>'+
- '<div class="btn-row">'+bizAction("shop")+'</div>'+
  '<form class="contact-fields" id="demo-contact"><div class="field"><label>'+L("Name","お名前")+'</label><input type="text" required placeholder=""></div>'+
  '<div class="field"><label>'+L("Email address","メールアドレス")+'</label><input type="email" required></div>'+
  '<div class="field wide"><label>'+L("Inquiry type","お問い合わせ種別")+'</label><span class="select-wrap"><select>'+[["order","Product / order","商品・注文"],["quote","Request a Quote","見積もり依頼"],["samples","Request Samples","サンプル請求"],["other","Other","その他"]].map(function(t){return '<option value="'+t[0]+'"'+(state.inquiry===t[0]?' selected':'')+'>'+L(t[1],t[2])+'</option>';}).join("")+'</select></span></div>'+

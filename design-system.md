@@ -31,7 +31,7 @@ These rules collect the intent behind the October brush-up. They apply to every 
 | Large editorial spacing | 160, 192, 224px (`--space-20/24/28`) | Only for large whitespace around editorial statements (e.g. THE AUX DIFFERENCE: 224 above, 192 below) |
 | Micro spacing | 4px | Explicit small-control exception |
 | Desktop page gutter | 80px | Reduced at breakpoints: 64, 48, 32, 24px |
-| Typography metadata | 12px / 16px line-height | Not for body copy |
+| Typography metadata | 12px / 16px line-height | Short labels only (eyebrows, nav, filter / sort labels, counters, scale marks); never sentences, captions, names or specs (2026-12-22) |
 | Body | 16px / 24px line-height | Customer-facing explanatory text minimum |
 | Card heading | 16px / 24px line-height | Reusable card labels |
 | Lead | 16px / 32px line-height | Introductory copy (same size as body, more open leading) |
@@ -256,7 +256,7 @@ Every full-width photo (MOMENTS / WHY AUX openings, wide chapters such as THE TH
 - Buy box: no Key feature / Use rows; no `Compare all AUX tools` jump.
 - `SHIPPING → RETURNS → DUTIES & TAXES →` in one row between hairlines (wraps only below 1169px).
 - Quantity: one framed control `− 1 +` (1px muted border, 48px cells).
-- Accordion content: 12px / 24px muted — intentional exception to the 16px body minimum so content reads below its 12px uppercase label.
+- Accordion content: 16px / 24px muted (the 12px exception was dropped on 2026-12-22: too small to read).
 - Gallery: six photos; photo frame 4:3; prev / next are 32px harpoon arrows centred vertically on the photo, white with `mix-blend-mode: difference` so they invert against any image; slide indicators are 32px bars (2px line, same tone as the HOME hero pager) 16px below the photo. Thumbnails follow the photo height; extra thumbnails scroll and the lower edge fades while more remain.
 - MOMENTS jump box titles: serif 16 / 24.
 
@@ -406,8 +406,15 @@ One shared component (`whyBand()`) at the foot of HOME, COOK / SERVE / TABLE and
 - **Order:** hero + lead + two buttons + numbers band → five challenges → four points + other benefits → Tsubame-Sanjo chapter → quality → safety → easy to use → case studies → voices → collection (jump boxes + the five sectors) → two ways to order + specifications / FAQ → closing panel. The WHY AUX doorway band is gone from this page (v6 ends on the closing panel).
 - **No two neighbours share a layout.** Challenges: sticky heading left, numbered list right. Points: sticky 4:5 photo left, 2 × 2 points right. Quality / safety / easy: photo + copy split whose photo changes side each time (left, right, left), each followed by a different second part — centred pull quote, four columns, three columns. Cases: one 16:9 main case with its quote, then three 3:2 cards. Voices: 2 × 2 serif quotes. All lines sit inside components (rules between items), none run the page width.
 - **Numbers band** (`.fb-numbers`): four cells between hairlines, Cardo 32 / 40 (24 / 32 on phones ≤552px so "Tsubame-Sanjo" stays on one line at 390px), `lining-nums` set explicitly. 2 × 2 at ≤880px.
-- **Buttons carry the inquiry type:** `bizAction("quote" | "samples" | "shop")`. Quote and samples open Contact with that type already selected (`data-inquiry` → `state.inquiry`); the contact select is Product / order, Request a Quote, Request Samples, Other. Contact shows View All Products above the form. The five sector buttons are unchanged (Business & Wholesale Inquiries).
+- **Buttons carry the inquiry type:** `bizAction("quote" | "samples")`. Quote and samples open Contact with that type already selected (`data-inquiry` → `state.inquiry`); the contact select is Product / order, Request a Quote, Request Samples, Other. Contact has no View All Products button (removed 2026-12-22, user request). The five sector buttons are unchanged (Business & Wholesale Inquiries).
 - **Case quote** (`.fb-case-quote`, OMO7 Osaka) is a surface box (32px padding, 24 on phones ≤552px) headed by a large Cardo “ in ink, replacing the earlier left rule (2026-12-21, user). The mark is `--fs-statement` (64px) with line-height 48px: Cardo draws it 16px tall, and that line-height puts its top on the box top so a 16px block holds it, 16px above the quote (tried 128px / 32px tall and 96px / 24px tall first; user: too big both times). Because the mark opens the quote, the quote's own outer “ ” / 「」 are dropped on display by `unquote()`; the copy in `v2-data.js` is unchanged.
 - **Closing panel** (`.fb-close`) is a surface panel inside the gutters, 64px padding (40 tablets, 24 phones), not a full-width band: the footer is the same surface colour and the two ran together. Intentional exception to the full-width band pattern. Actions: Request a Quote (fill) and Request Samples (outline) side by side (stacked on phones ≤552px), then View All Products as an underlined text link, not a button (2026-12-21, user: the quote form is the one CTA here).
 - **English headings may carry `|`** like Japanese ones: `enPhrase()` keeps each part on one line (the phone hero broke "Less effort. Yet / elegant."). The English text itself is unchanged.
+
+## Reading size and hover (2026-12-22, user review)
+
+- **Nothing meant to be read is set at 12px.** 12px is kept for short labels only: eyebrows and section labels, the global nav and footer links, filter / sort labels and chips, counters (`01 / 03`, `1–4 / 13`), scale marks, spec labels in the comparison cards, the quantity and shipping labels on the PDP, and the copyright line. Captions, attributions, notes, list items, policy text, PDP specs and care notes, review names and the FOR BUSINESS numbers labels move up one step to 16 / 24 (the next 4px step that is a body size), in `--muted` where they are secondary. Changed: `.fb-more li`, `.fb-pull`, `.fb-case-quote`, `.fb-voice-grid` and `.fb-figure` captions, `.fb-numbers dd`, `.policy-row dt / dd`, `.accordion details p`, `.pdp-specs`, `.review-meta`. The review name column widens from 160 to 192px so "オレゴン州ポートランド" stays on one line. The Japanese numbers labels break at word boundaries (`|` in the data) so a single character never sits alone on a phone.
+- **Suggested tools rows** (FOR BUSINESS sectors) hover like the product cards: the photo closes up (1.08 over 1.6s) and the product name is underlined, with the arrow wipe every button has. No lift, as the rows sit in a ruled list. Keyboard focus shows the same.
+- **Boxed controls invert on hover like `.btn-outline`:** the comparison prev / next boxes and the quantity − / + cells fill with ink and turn the glyph white. Filter chips keep the darker border on hover, because an ink fill is their selected state.
+- **FOR BUSINESS closing panel on phones (≤552px):** View All Products is centred under the full-width buttons; on tablets and desktop it stays at the left edge with the buttons.
 
