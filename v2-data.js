@@ -241,7 +241,7 @@ window.AUX_DATA.pdp = {
    Rows marked TBC in the brief (stainless grade, food-safety certification, delivery time) are left out. */
 window.AUX_DATA.forBusiness = {
  hero:{
-  photo:"istock-2195526262-top.webp",
+  photo:"istock-2233902227.webp",
   eyebrow:["FOR HOTELS & RESTAURANTS","ホテル・レストランの方へ"],
   title:["Less effort.| Yet elegant.","取り分ける、|その手元まで|美しく。"],
   lead:["One-piece serving tongs, forged seamless in Tsubame-Sanjo, Japan's home of fine stainless craft. Chosen by Hoshino Resorts and a Michelin-starred kitchen in Paris, they raise the guest experience, hygiene and back-of-house efficiency — with a single tool.",
