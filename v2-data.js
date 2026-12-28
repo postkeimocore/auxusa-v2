@@ -36,7 +36,7 @@ window.AUX_DATA = {
   businesses:[
     {id:"restaurants",title:"RESTAURANTS",jp:"レストラン",photo:"istock-479169402.webp",body:["Precise tips for plating garnishes and slices, and tongs that rest level so the tips stay clean between orders.","付け合わせやスライスを正確に盛れる先端と、水平に置けて先端が汚れない形。"],products:["finetip","long","serving"]},
     {id:"hotels",title:"HOTELS & HOSPITALITY",jp:"ホテル・|宿泊施設",photo:"istock-2172505701.webp",body:["Made for the breakfast buffet: easy for every guest, tidy stations, nothing to come loose, one finish across every station.","朝食ビュッフェのために。どんなゲストにも使いやすく、台が汚れにくく、外れる部品がなく、全ステーションの見た目をそろえられる。"],products:["scoop","serving","fingertip"]},
-    {id:"cafes",title:"CAFÉS & BAKERIES",jp:"カフェ・|ベーカリー",photo:"istock-1839957842.webp",body:["Gentle on bread and pastries, quick at the counter, easy to keep clean.","パンやペストリーをつぶさず、カウンターでもさっと使えて、清潔に保てる。"],products:["bread","mini","garnish"]},
+    {id:"cafes",title:"CAFÉS & BAKERIES",jp:"カフェ・|ベーカリー",photo:"istock-1839957842-clean.webp",body:["Gentle on bread and pastries, quick at the counter, easy to keep clean.","パンやペストリーをつぶさず、カウンターでもさっと使えて、清潔に保てる。"],products:["bread","mini","garnish"]},
     {id:"catering",title:"CATERING & EVENTS",jp:"ケータリング・|イベント",photo:"istock-1388916470.webp",body:["Durable through daily transport and washing, stackable for storage, refined enough for any event.","毎日の運搬や洗浄にも強く、重ねて収納でき、どんなイベントにも合う見た目。"],products:["serving","long","fry"]},
     {id:"retail",title:"RETAIL & DISTRIBUTION",jp:"小売・|卸売",photo:"lineup.webp",body:["A Japanese best seller with a clear story: 3.4M+ sold, made in Tsubame-Sanjo. For kitchenware stores, knife shops, ice and bar suppliers, and department stores.","日本で340万本以上・燕三条製というストーリー。キッチン用品店、刃物店、氷・バー用品店、百貨店などに。"],products:["fingertip","mini","whisk"]}
   ]
@@ -241,7 +241,7 @@ window.AUX_DATA.pdp = {
    Rows marked TBC in the brief (stainless grade, food-safety certification, delivery time) are left out. */
 window.AUX_DATA.forBusiness = {
  hero:{
-  photo:"istock-2233902227.webp",
+  photo:"istock-2233902227-clean.webp",
   eyebrow:["FOR HOTELS & RESTAURANTS","ホテル・レストランの方へ"],
   title:["Less effort.| Yet elegant.","取り分ける、|その手元まで|美しく。"],
   lead:["One-piece serving tongs, forged seamless in Tsubame-Sanjo, Japan's home of fine stainless craft. Chosen by Hoshino Resorts and a Michelin-starred kitchen in Paris, they raise the guest experience, hygiene and back-of-house efficiency — with a single tool.",

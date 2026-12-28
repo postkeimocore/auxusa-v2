@@ -353,8 +353,8 @@ function moments(){
 var BIZ_PHOTOS={
  restaurants:["istock-479169402.webp","finetip-2.webp","istock-2226618325.webp","long-2.webp"],
  hotels:["istock-2172505701.webp","serving-2.webp","istock-2219298796.webp","scoop-1.webp"],
- cafes:["bread-1.webp","istock-1839957842.webp","mini-1.webp","istock-1772714735.webp"],
- catering:["istock-1388916470.webp","serving-1.webp","istock-2235046527.webp","long-1.webp"],
+ cafes:["bread-1.webp","istock-1839957842-clean.webp","mini-1.webp","istock-1772714735.webp"],
+ catering:["istock-1388916470.webp","serving-1.webp","istock-2235046527-clean.webp","long-1.webp"],
  retail:["lineup.webp"]
 };
 /* FOR BUSINESS sector photo: prev / next arrows on the photo (same as the PDP gallery) and one bar per photo below. */
